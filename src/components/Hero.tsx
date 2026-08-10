@@ -89,13 +89,25 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
         {/* Headings */}
         <div className="md:col-span-7 flex flex-col justify-center order-2 md:order-1 z-10">
           <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="flex items-center gap-2 mb-4"
+          >
+            <span className="px-3.5 py-1.5 bg-gradient-to-r from-amber-400/10 via-rose-400/10 to-emerald-400/10 border border-amber-400/30 rounded-full font-mono text-[11px] text-amber-300 uppercase tracking-widest flex items-center gap-2 shadow-sm">
+              <Sparkles size={12} className="text-amber-400 animate-spin" style={{ animationDuration: '6s' }} />
+              <span>Ilhan H. Juldan — {t.heroRole}</span>
+            </span>
+          </motion.div>
+
+          <motion.div
             variants={containerVariants}
             initial="initial"
             animate="animate"
-            className="text-[12vw] sm:text-[9vw] md:text-[6vw] font-display font-bold tracking-tight leading-[0.95] text-left flex flex-col"
+            className="text-[10vw] sm:text-[7vw] md:text-[5vw] font-display font-bold tracking-tight leading-[0.98] text-left flex flex-col"
           >
-            <span>{renderMaskedText("ILHAN H.", "ILHAN")}</span>
-            <span>{renderMaskedText("JULDAN", "JULDAN")}</span>
+            <span>{renderMaskedText("IDEAS BUILT INTO", "IDEAS")}</span>
+            <span>{renderMaskedText("FLUID REALITY.", "REALITY.")}</span>
           </motion.div>
 
           <motion.p
@@ -153,7 +165,7 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
       <footer className="w-full flex flex-col sm:flex-row items-center justify-between gap-5 mt-auto z-10 pt-8 border-t border-white/10">
         
         {/* Social Link Badge Columns with Magnetic Sprung feedback */}
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center gap-5 sm:gap-6">
           <Magnetic strength={0.4}>
             <a
               href="mailto:ilhanzuldan11@gmail.com"
@@ -178,12 +190,23 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
 
           <Magnetic strength={0.4}>
             <a
-              href="https://ilhanhj-portfolio-v2.vercel.app/"
+              href="https://www.linkedin.com/in/ilhan-haffiyan-juldan-a34257312/"
               target="_blank"
               rel="noreferrer"
-              className="font-mono text-[10px] text-neutral-400 hover:text-emerald-300 uppercase tracking-widest transition-colors"
+              className="font-mono text-[10px] text-neutral-400 hover:text-sky-300 uppercase tracking-widest transition-colors"
             >
-              <span>V2 PORTFOLIO</span>
+              <span>LinkedIn</span>
+            </a>
+          </Magnetic>
+
+          <Magnetic strength={0.4}>
+            <a
+              href="https://instagram.com/hanzuldan"
+              target="_blank"
+              rel="noreferrer"
+              className="font-mono text-[10px] text-neutral-400 hover:text-pink-300 uppercase tracking-widest transition-colors"
+            >
+              <span>Instagram</span>
             </a>
           </Magnetic>
         </div>

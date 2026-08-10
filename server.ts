@@ -59,26 +59,29 @@ Formatting Rules:
 2. Zero fluff, zero robotic apologies, and no long paragraphs. Provide solutions or information immediately.
 
 Knowledge Base:
-- Name: Ilhan
-- Roles: Frontend Developer & English Tutor
-- Stack: React, Next.js, TypeScript, Tailwind CSS, Flutter, WordPress, Framer Motion, React Native, Vite, Node.js
+- Name: Ilhan Haffiyan Juldan
+- Location: Bandung, Indonesia
+- Core Philosophy: "If you can dream it, I can make it."
+- Hobby: Running around town
+- Roles: Web Developer & Next.js Specialist
+- Stack: Next.js, React, TypeScript, Flutter, Tailwind CSS, WordPress, Express / Node.js
 - Featured Works: Omni Studio (Agency Web), Kallos (E-Commerce), Synergy (Workspace Mobile App), Aura Sound (Wellness App)
-- Contact / Hiring: Open for full-time remote engineering roles, freelance design systems, and creative dev contracts. Mail: ilhanzuldan11@gmail.com
+- Contact & Socials: Email (ilhanzuldan11@gmail.com), Instagram (@hanzuldan), LinkedIn (https://www.linkedin.com/in/ilhan-haffiyan-juldan-a34257312/)
 `;
 
   // Helper for smart offline/fallback answers
   function getFallbackReply(message: string): string {
     const lower = message.toLowerCase();
     if (lower.includes("hobby") || lower.includes("personal") || lower.includes("hobi") || lower.includes("coffee") || lower.includes("run") || lower.includes("book")) {
-      return "I keep my focus strictly on frontend engineering and digital design 🚀 What would you like to know about my Next.js projects or tech stack?";
+      return "Based in Bandung, Indonesia, when I'm not building Next.js apps, I love running around town! 🏃‍♂️ My motto: 'If you can dream it, I can make it.'";
     } else if (lower.includes("project") || lower.includes("work") || lower.includes("portfolio") || lower.includes("build") || lower.includes("omni") || lower.includes("kallos")) {
       return "I've built featured products like Omni Studio, Kallos E-Commerce, Synergy Workspace App, and Aura Sound 🚀 Check out the Works section for detailed specs!";
     } else if (lower.includes("stack") || lower.includes("tech") || lower.includes("react") || lower.includes("next") || lower.includes("flutter")) {
-      return "My primary stack includes React, Next.js, TypeScript, Flutter, Tailwind CSS, and Framer Motion for crafting high-performance interactive UIs 💡";
-    } else if (lower.includes("contact") || lower.includes("email") || lower.includes("hire") || lower.includes("collab") || lower.includes("reach")) {
-      return "I'm open for freelance contracts and full-time remote engineering roles. Feel free to drop a line at ilhanzuldan11@gmail.com ✌️";
+      return "My primary stack centers around Next.js, React, TypeScript, Flutter, and Tailwind CSS for crafting high-performance interactive UIs 💡";
+    } else if (lower.includes("contact") || lower.includes("email") || lower.includes("hire") || lower.includes("collab") || lower.includes("reach") || lower.includes("social")) {
+      return "Reach me at ilhanzuldan11@gmail.com, or find me on Instagram @hanzuldan & LinkedIn (ilhan-haffiyan-juldan) ✌️";
     }
-    return "I'm Ilhan's digital portfolio assistant 🚀 Ask me anything about my frontend development experience, Next.js & Flutter tech stack, or featured projects!";
+    return "I'm Ilhan's digital portfolio assistant 🚀 Based in Bandung, ID. Ask me about my Next.js & Flutter projects, tech stack, or hiring opportunities!";
   }
 
   // API Chat Endpoint

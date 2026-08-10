@@ -103,9 +103,9 @@ export default function Footer({ onOpenTerminal }: FooterProps) {
           {/* Social Links (5 cols) */}
           <div className="md:col-span-5 flex items-center justify-start md:justify-end gap-6 sm:gap-8 font-sans text-xs uppercase font-semibold tracking-wider text-neutral-400">
             {[
-              { label: "LinkedIn", href: "https://linkedin.com/in/ilhan-juldan", icon: Linkedin, color: "group-hover:text-sky-300" },
+              { label: "LinkedIn", href: "https://www.linkedin.com/in/ilhan-haffiyan-juldan-a34257312/", icon: Linkedin, color: "group-hover:text-sky-300" },
               { label: "GitHub", href: "https://github.com/ilhanhj", icon: Github, color: "group-hover:text-rose-300" },
-              { label: "Instagram", href: "https://instagram.com/ilhanjuldan", icon: Instagram, color: "group-hover:text-pink-300" }
+              { label: "Instagram", href: "https://instagram.com/hanzuldan", icon: Instagram, color: "group-hover:text-pink-300" }
             ].map(({ label, href, icon: Icon, color }) => (
               <Magnetic key={label} strength={0.25}>
                 <a
