@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Magnetic from "./Magnetic.tsx";
 import { useLanguage } from "../context/LanguageContext.tsx";
 import {
@@ -11,7 +11,6 @@ import {
   Terminal,
   Copy,
   Check,
-  Clock,
   Sparkles,
   Send,
   Github,
@@ -27,30 +26,6 @@ export default function Footer({ onOpenTerminal }: FooterProps) {
   const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [localTime, setLocalTime] = useState("");
-
-  // Live Digital Clock for Indonesia (WIB / UTC+7)
-  useEffect(() => {
-    const updateClock = () => {
-      try {
-        const now = new Date();
-        const timeString = now.toLocaleTimeString("en-US", {
-          timeZone: "Asia/Jakarta",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true,
-        });
-        setLocalTime(timeString);
-      } catch (e) {
-        setLocalTime(new Date().toLocaleTimeString());
-      }
-    };
-
-    updateClock();
-    const interval = setInterval(updateClock, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText("ilhanzuldan11@gmail.com");
@@ -68,24 +43,6 @@ export default function Footer({ onOpenTerminal }: FooterProps) {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-72 bg-gradient-to-b from-amber-500/10 via-rose-500/5 to-transparent blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto flex flex-col gap-12 md:gap-16 relative z-10 text-left">
-        
-        {/* Top Header Row: Status Widgets & Local Time */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
-          {/* Live Indonesia Clock Widget */}
-          <div className="flex items-center gap-2.5 px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-neutral-300 backdrop-blur-md shadow-lg">
-            <Clock size={13} className="text-amber-400 shrink-0" />
-            <span className="font-semibold text-white">{localTime || "10:46 AM"} WIB</span>
-            <span className="text-neutral-600">•</span>
-            <span className="text-neutral-400 font-sans text-[11px]">{t.localTimeLabel}</span>
-          </div>
-
-          {/* Chill Relaxed Status Widget */}
-          <div className="flex items-center gap-2 px-4 py-2 bg-amber-400/10 border border-amber-400/20 rounded-full text-xs font-mono text-amber-300 backdrop-blur-md shadow-lg">
-            <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
-            <span>{t.statusText}</span>
-          </div>
-        </div>
-
         {/* Call-to-Action Typography Stage */}
         <div className="flex flex-col gap-6">
           <div className="flex items-center gap-2">

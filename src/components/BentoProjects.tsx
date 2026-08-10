@@ -3,27 +3,145 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from "react";
-import { motion } from "motion/react";
+import React, { useState, useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { PROJECTS_DATA } from "../data.ts";
 import { Project } from "../types.ts";
 import { useLanguage } from "../context/LanguageContext.tsx";
 import Magnetic from "./Magnetic.tsx";
+import CursorAwareCard from "./CursorAwareCard.tsx";
+import ProgressiveImage from "./ProgressiveImage.tsx";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 
 interface BentoProjectsProps {
   onExploreAll: () => void;
 }
 
-export default function BentoProjects({ onExploreAll }: BentoProjectsProps) {
-  const { t } = useLanguage();
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+// Spotlight Per-Card Item with 3D Depth Scale, Opacity & Cursor Aware Glare
+function SpotlightProjectCard({
+  project,
+  index,
+  onExplore,
+}: {
+  project: Project;
+  index: number;
+  onExplore: () => void;
+  key?: React.Key;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
 
-  // Curated featured projects for main home section
-  const featuredProjects = PROJECTS_DATA.slice(0, 4);
+  // Per-Card Viewport Scroll Spotlight (100% scale/opacity at center, 90%/40% at edges)
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
+
+  const scale = useTransform(scrollYProgress, [0, 0.35, 0.5, 0.65, 1], [0.90, 0.97, 1, 0.97, 0.90]);
+  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [0.40, 0.85, 1, 0.85, 0.40]);
 
   return (
-    <section id="projects" className="w-full bg-transparent text-white py-20 px-6 md:py-32 md:px-14 border-t border-white/10 overflow-hidden text-left relative z-10">
+    <motion.div
+      ref={cardRef}
+      style={{ scale, opacity }}
+      onClick={onExplore}
+      className="relative w-full group cursor-pointer"
+    >
+      {/* STRICT 16:9 LANDSCAPE CINEMATIC FRAME WITH CURSOR-AWARE GLARE */}
+      <CursorAwareCard
+        dataCursor="view"
+        glareColor="rgba(251, 191, 36, 0.18)"
+        className="w-full aspect-video rounded-3xl group-hover:border-amber-400/60 group-hover:shadow-[0_25px_60px_rgba(251,191,36,0.2)] transition-all duration-500 ease-out"
+      >
+        {/* Cover Progressive Image */}
+        {project.imageUrl ? (
+          <ProgressiveImage
+            src={project.imageUrl}
+            alt={project.title}
+            containerClassName="w-full h-full"
+            className="group-hover:scale-108 transition-transform duration-700 ease-out filter brightness-[0.88] group-hover:brightness-105"
+          />
+        ) : (
+          <div className="w-full h-full bg-neutral-900 flex items-center justify-center">
+            <span className="font-mono text-xs text-neutral-500 uppercase">{project.title}</span>
+          </div>
+        )}
+
+        {/* Ambient Overlay Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 group-hover:via-black/10 transition-all duration-500 pointer-events-none" />
+
+        {/* Top Minimal Index Header */}
+        <div className="absolute top-4 inset-x-4 flex justify-between items-center z-10 pointer-events-none">
+          <span className="px-3.5 py-1 bg-black/70 backdrop-blur-md rounded-full border border-white/15 text-[10px] font-mono text-neutral-200 uppercase font-semibold tracking-wider flex items-center gap-1.5 shadow-md">
+            <span className="text-amber-400 font-bold">0{index + 1}</span> // {project.category}
+          </span>
+          <span className="px-3.5 py-1 bg-black/70 backdrop-blur-md rounded-full border border-amber-400/30 text-[10px] font-mono text-amber-300 font-bold tracking-wider shadow-md">
+            {project.year}
+          </span>
+        </div>
+
+        {/* Static Bottom Info Footer (Visible on Mobile) */}
+        <div className="md:hidden absolute bottom-4 inset-x-4 z-10 flex flex-col gap-2 pointer-events-none">
+          <div className="flex items-center justify-between">
+            <h3 className="text-lg font-display font-bold text-white drop-shadow-md">
+              {project.title}
+            </h3>
+            <div className="p-2 rounded-full bg-amber-300 text-black">
+              <ArrowUpRight size={14} />
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {project.tech.map((t) => (
+              <span key={t} className="px-2 py-0.5 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[9px] font-mono text-neutral-200">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </CursorAwareCard>
+
+      {/* Clean Title & Description below 16:9 Card */}
+      <div className="mt-4 flex flex-col gap-1.5 text-left px-1">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-xl sm:text-2xl font-display font-bold text-white group-hover:text-amber-300 transition-colors">
+            {project.title}
+          </h3>
+          <div className="hidden sm:flex items-center gap-1 text-xs font-mono text-amber-400 group-hover:translate-x-1 transition-transform">
+            <span>Explore</span>
+            <ArrowUpRight size={14} />
+          </div>
+        </div>
+        <p className="text-xs sm:text-sm font-sans font-light text-neutral-400 line-clamp-2 leading-relaxed">
+          {project.description}
+        </p>
+      </div>
+    </motion.div>
+  );
+}
+
+export default function BentoProjects({ onExploreAll }: BentoProjectsProps) {
+  const { t } = useLanguage();
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  // Featured 4 projects from data
+  const featuredProjects = PROJECTS_DATA.slice(0, 4);
+  const col1Projects = featuredProjects.filter((_, i) => i % 2 === 0);
+  const col2Projects = featuredProjects.filter((_, i) => i % 2 === 1);
+
+  // Symmetrical Dual-Direction Parallax Scroll
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const yCol1 = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  const yCol2 = useTransform(scrollYProgress, [0, 1], [-40, 40]);
+
+  return (
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="w-full bg-transparent text-white py-20 px-6 md:py-32 md:px-14 border-t border-white/10 overflow-hidden text-left relative z-10"
+    >
       <div className="max-w-7xl mx-auto flex flex-col gap-16 md:gap-24">
         
         {/* Section Header */}
@@ -49,27 +167,34 @@ export default function BentoProjects({ onExploreAll }: BentoProjectsProps) {
           </Magnetic>
         </div>
 
-        {/* Editorial Asymmetrical Landscape Layout */}
-        <div className="flex flex-col gap-20 md:gap-32 w-full">
-          {featuredProjects.map((project, index) => {
-            const isEven = index % 2 === 0;
-
-            return (
-              <EditorialProjectRow
+        {/* SYMMETRICAL SPOTLIGHT PARALLAX GRID (2 BALANCED COLUMNS WITH DUAL-DIRECTION PARALLAX) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start w-full">
+          {/* COLUMN 1 (Symmetrical Parallax - Floating Upward) */}
+          <motion.div style={{ y: yCol1 }} className="flex flex-col gap-12 md:gap-16">
+            {col1Projects.map((project, idx) => (
+              <SpotlightProjectCard
                 key={project.id}
                 project={project}
-                index={index}
-                isEven={isEven}
-                isHovered={hoveredId === project.id}
-                onMouseEnter={() => setHoveredId(project.id)}
-                onMouseLeave={() => setHoveredId(null)}
-                onExploreAll={onExploreAll}
+                index={idx * 2}
+                onExplore={onExploreAll}
               />
-            );
-          })}
+            ))}
+          </motion.div>
+
+          {/* COLUMN 2 (Symmetrical Parallax - Floating Downward, Clean Baseline) */}
+          <motion.div style={{ y: yCol2 }} className="flex flex-col gap-12 md:gap-16">
+            {col2Projects.map((project, idx) => (
+              <SpotlightProjectCard
+                key={project.id}
+                project={project}
+                index={idx * 2 + 1}
+                onExplore={onExploreAll}
+              />
+            ))}
+          </motion.div>
         </div>
 
-        {/* Minimal Bottom Banner with Pastel Glow */}
+        {/* Bottom Callout Banner */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-8 sm:p-10 border border-amber-400/20 bg-[#0d0d18]/80 backdrop-blur-2xl rounded-3xl mt-6 shadow-2xl relative overflow-hidden group">
           <div className="absolute -top-10 -right-10 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
 
@@ -92,132 +217,5 @@ export default function BentoProjects({ onExploreAll }: BentoProjectsProps) {
 
       </div>
     </section>
-  );
-}
-
-interface EditorialProjectRowProps {
-  key?: React.Key;
-  project: Project;
-  index: number;
-  isEven: boolean;
-  isHovered: boolean;
-  onMouseEnter: () => void;
-  onMouseLeave: () => void;
-  onExploreAll: () => void;
-}
-
-// Pastel palette mapping for project tech badges to create colorful interaction pops
-const PASTEL_ACCENTS = [
-  { bg: "hover:bg-amber-400/20", border: "hover:border-amber-400/50", text: "hover:text-amber-300" },
-  { bg: "hover:bg-rose-400/20", border: "hover:border-rose-400/50", text: "hover:text-rose-300" },
-  { bg: "hover:bg-sky-400/20", border: "hover:border-sky-400/50", text: "hover:text-sky-300" },
-  { bg: "hover:bg-emerald-400/20", border: "hover:border-emerald-400/50", text: "hover:text-emerald-300" },
-  { bg: "hover:bg-purple-400/20", border: "hover:border-purple-400/50", text: "hover:text-purple-300" },
-];
-
-function EditorialProjectRow({
-  project,
-  index,
-  isEven,
-  onMouseEnter,
-  onMouseLeave,
-  onExploreAll
-}: EditorialProjectRowProps) {
-  return (
-    <motion.div
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-      initial={{ opacity: 0, y: 35 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ type: "spring", stiffness: 180, damping: 20 }}
-      className={`grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center text-left group cursor-pointer`}
-      onClick={onExploreAll}
-    >
-      {/* 1. CINEMATIC LANDSCAPE IMAGE CONTAINER (STRICT 16:9 ASPECT RATIO) */}
-      <div
-        className={`w-full ${
-          isEven ? "md:col-span-7 md:order-1" : "md:col-span-7 md:order-2"
-        }`}
-      >
-        <div className="w-full aspect-[16/9] relative rounded-3xl border border-white/10 bg-neutral-950 overflow-hidden shadow-2xl group-hover:border-amber-400/40 transition-all duration-500 group-hover:shadow-[0_15px_40px_rgba(251,191,36,0.15)]">
-          {/* Cover Image */}
-          {project.imageUrl ? (
-            <img
-              src={project.imageUrl}
-              alt={project.title}
-              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out filter brightness-90 group-hover:brightness-100"
-              referrerPolicy="no-referrer"
-            />
-          ) : (
-            <div className="w-full h-full bg-neutral-900 flex items-center justify-center">
-              <span className="font-mono text-xs text-neutral-500 uppercase">{project.title}</span>
-            </div>
-          )}
-
-          {/* Vignette Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-30 transition-opacity duration-300 pointer-events-none" />
-
-          {/* Top Corner Index Badge */}
-          <div className="absolute top-4 left-4 z-20 pointer-events-none">
-            <span className="px-3.5 py-1.5 bg-black/70 backdrop-blur-md rounded-full border border-white/10 text-[10px] font-mono text-neutral-200 uppercase tracking-widest flex items-center gap-1.5">
-              <span className="text-amber-400 font-bold">0{index + 1}</span> // {project.category}
-            </span>
-          </div>
-
-          {/* Floating Hover Indicator Arrow in Corner */}
-          <div className="absolute bottom-4 right-4 z-20 p-3.5 bg-gradient-to-r from-amber-200 via-rose-200 to-emerald-200 text-black rounded-full opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 shadow-2xl pointer-events-none">
-            <ArrowUpRight size={18} strokeWidth={2.5} />
-          </div>
-        </div>
-      </div>
-
-      {/* 2. EDITORIAL TEXT & SPECIFICATIONS COLUMN */}
-      <div
-        className={`w-full flex flex-col justify-center ${
-          isEven ? "md:col-span-5 md:order-2" : "md:col-span-5 md:order-1"
-        }`}
-      >
-        <div className="flex flex-col gap-4">
-          {/* Category & Year Header */}
-          <div className="flex items-center gap-3 text-xs font-mono text-amber-400 uppercase tracking-widest">
-            <span>{project.category}</span>
-            <span className="text-neutral-600">•</span>
-            <span className="text-neutral-400">{project.year}</span>
-          </div>
-
-          {/* Prominent Project Title */}
-          <h3 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight leading-[1.05] group-hover:text-amber-200 transition-colors">
-            {project.title}
-          </h3>
-
-          {/* Punchy Minimal Description */}
-          <p className="text-sm sm:text-base font-sans font-light text-neutral-300 leading-relaxed mt-1">
-            {project.description}
-          </p>
-
-          {/* Playful Pill-Shaped Tech Badges */}
-          <div className="flex flex-wrap gap-2 pt-3">
-            {project.tech.map((term, tIdx) => {
-              const accent = PASTEL_ACCENTS[tIdx % PASTEL_ACCENTS.length];
-              return (
-                <span
-                  key={term}
-                  className={`px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-neutral-300 uppercase tracking-wider transition-all duration-300 ${accent.bg} ${accent.border} ${accent.text}`}
-                >
-                  {term}
-                </span>
-              );
-            })}
-          </div>
-
-          {/* Magnetic View Project Link */}
-          <div className="pt-4 flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-wider text-white group-hover:text-amber-300 transition-colors">
-            <span>Explore Case Study</span>
-            <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
-          </div>
-        </div>
-      </div>
-    </motion.div>
   );
 }

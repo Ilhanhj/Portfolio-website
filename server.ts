@@ -22,13 +22,13 @@ async function startServer() {
   // Body parsing middleware
   app.use(express.json());
 
-  // Initialize Gemini AI Client securely
-  // Checking if the GEMINI_API_KEY env is set. If not, we will still allow the app to boot, 
-  // but report missing key errors gracefully.
-  const apiKey = process.env.GEMINI_API_KEY;
-  let ai: GoogleGenAI | null = null;
-  if (apiKey && apiKey !== "MY_GEMINI_API_KEY") {
-    ai = new GoogleGenAI({
+  // Lazy-load Gemini AI Client securely
+  function getGeminiClient(): GoogleGenAI | null {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey || apiKey === "MY_GEMINI_API_KEY") {
+      return null;
+    }
+    return new GoogleGenAI({
       apiKey: apiKey,
       httpOptions: {
         headers: {
@@ -61,51 +61,60 @@ Formatting Rules:
 Knowledge Base:
 - Name: Ilhan
 - Roles: Frontend Developer & English Tutor
-- Stack: React, Next.js, TypeScript, Tailwind CSS, Framer Motion, React Native, Vite, Node.js
+- Stack: React, Next.js, TypeScript, Tailwind CSS, Flutter, WordPress, Framer Motion, React Native, Vite, Node.js
 - Featured Works: Omni Studio (Agency Web), Kallos (E-Commerce), Synergy (Workspace Mobile App), Aura Sound (Wellness App)
 - Contact / Hiring: Open for full-time remote engineering roles, freelance design systems, and creative dev contracts. Mail: ilhanzuldan11@gmail.com
 `;
+
+  // Helper for smart offline/fallback answers
+  function getFallbackReply(message: string): string {
+    const lower = message.toLowerCase();
+    if (lower.includes("hobby") || lower.includes("personal") || lower.includes("hobi") || lower.includes("coffee") || lower.includes("run") || lower.includes("book")) {
+      return "I keep my focus strictly on frontend engineering and digital design 🚀 What would you like to know about my Next.js projects or tech stack?";
+    } else if (lower.includes("project") || lower.includes("work") || lower.includes("portfolio") || lower.includes("build") || lower.includes("omni") || lower.includes("kallos")) {
+      return "I've built featured products like Omni Studio, Kallos E-Commerce, Synergy Workspace App, and Aura Sound 🚀 Check out the Works section for detailed specs!";
+    } else if (lower.includes("stack") || lower.includes("tech") || lower.includes("react") || lower.includes("next") || lower.includes("flutter")) {
+      return "My primary stack includes React, Next.js, TypeScript, Flutter, Tailwind CSS, and Framer Motion for crafting high-performance interactive UIs 💡";
+    } else if (lower.includes("contact") || lower.includes("email") || lower.includes("hire") || lower.includes("collab") || lower.includes("reach")) {
+      return "I'm open for freelance contracts and full-time remote engineering roles. Feel free to drop a line at ilhanzuldan11@gmail.com ✌️";
+    }
+    return "I'm Ilhan's digital portfolio assistant 🚀 Ask me anything about my frontend development experience, Next.js & Flutter tech stack, or featured projects!";
+  }
 
   // API Chat Endpoint
   app.post("/api/chat", async (req, res) => {
     try {
       const { message } = req.body;
-      if (!message) {
+      if (!message || typeof message !== "string") {
         return res.status(400).json({ error: "Message is required" });
       }
 
-      if (!ai) {
-        // Fallback response when GEMINI_API_KEY is not configured
-        const lower = message.toLowerCase();
-        let reply = "I'm Ilhan's digital portfolio assistant 🚀 Ask me anything about my frontend development experience, Next.js tech stack, or featured projects!";
-        if (lower.includes("hobby") || lower.includes("personal") || lower.includes("hobi") || lower.includes("coffee") || lower.includes("run") || lower.includes("book")) {
-          reply = "I keep my focus strictly on frontend engineering and digital design 🚀 What would you like to know about my Next.js projects or tech stack?";
-        } else if (lower.includes("project") || lower.includes("work") || lower.includes("portfolio") || lower.includes("build")) {
-          reply = "I've built featured products like Omni Studio, Kallos E-Commerce, Synergy Workspace App, and Aura Sound 🚀 Check out the Works section for detailed specs!";
-        } else if (lower.includes("stack") || lower.includes("tech") || lower.includes("react") || lower.includes("next")) {
-          reply = "My primary stack includes React, Next.js, TypeScript, Tailwind CSS, and Framer Motion for crafting high-performance interactive UIs 💡";
-        } else if (lower.includes("contact") || lower.includes("email") || lower.includes("hire") || lower.includes("collab")) {
-          reply = "I'm open for freelance contracts and full-time remote engineering roles. Feel free to drop a line at ilhanzuldan11@gmail.com ✌️";
-        }
+      const ai = getGeminiClient();
 
-        return res.json({ text: reply });
+      if (!ai) {
+        return res.json({ text: getFallbackReply(message) });
       }
 
-      // Convert history to structure compatible with @google/genai chats if provided
-      const chat = ai.chats.create({
-        model: "gemini-3.5-flash",
-        config: {
-          systemInstruction: systemInstruction,
-          temperature: 0.8,
-        }
-      });
+      try {
+        const response = await ai.models.generateContent({
+          model: "gemini-3.6-flash",
+          contents: message,
+          config: {
+            systemInstruction: systemInstruction,
+            temperature: 0.8,
+          }
+        });
 
-      // Simple implementation of sending the message
-      const response = await chat.sendMessage({ message: message });
-      res.json({ text: response.text });
+        const replyText = response.text?.trim() || getFallbackReply(message);
+        return res.json({ text: replyText });
+      } catch (geminiError: any) {
+        console.error("Gemini API Call Failed:", geminiError);
+        // Fallback to offline assistant reply if API key is invalid/expired/quota exceeded
+        return res.json({ text: getFallbackReply(message) });
+      }
     } catch (error: any) {
-      console.error("Gemini Chat API Error:", error);
-      res.status(500).json({ error: error?.message || "An error occurred while generating response" });
+      console.error("Gemini Chat Route Error:", error);
+      res.status(500).json({ error: error?.message || "An error occurred while processing request" });
     }
   });
 

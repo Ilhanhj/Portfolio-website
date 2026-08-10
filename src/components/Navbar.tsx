@@ -103,21 +103,7 @@ export default function Navbar({ onOpenTerminal, currentView, onNavigateHome }: 
             : "bg-[#0b0b12]/80 border-white/10"
         }`}>
           
-          {/* 1. Brand Logo Monogram with Playful Pastel Hover Pop */}
-          <Magnetic strength={0.2}>
-            <button
-              onClick={() => handleNavClick("hero")}
-              className="group relative flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-gradient-to-r hover:from-amber-400/20 hover:to-rose-400/20 border border-white/10 hover:border-amber-400/40 transition-all text-xs font-mono font-bold tracking-wider text-white shadow-sm active:scale-95"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
-              </span>
-              <span className="group-hover:text-amber-300 transition-colors">ILHAN</span>
-            </button>
-          </Magnetic>
 
-          <div className="h-4 w-[1px] bg-white/10 hidden sm:block" />
 
           {/* 2. Desktop Sliding Active Pill Navigation */}
           <nav className="hidden md:flex items-center gap-1">

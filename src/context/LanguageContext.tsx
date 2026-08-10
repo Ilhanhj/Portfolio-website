@@ -37,6 +37,11 @@ export interface Translations {
   bioParagraph: string;
   metricsTag: string;
   metric1Label: string;
+  experienceTitle: string;
+  experienceParagraph: string;
+  tagInternship: string;
+  tagFreelance: string;
+  tagPersonal: string;
   metric2Label: string;
   metric3Label: string;
   toolkitTag: string;
@@ -102,7 +107,7 @@ export interface Translations {
 const translations: Record<Language, Translations> = {
   EN: {
     // Nav & Header
-    portfolioVer: "ILHAN H. JULDAN // V3 PORTFOLIO",
+    portfolioVer: "PORTFOLIO // V3.0",
     botButton: "Ask Me",
     cvButton: "Download CV",
     cvFeedback: "Simulating CV Download (Ilhan_Zuldan_CV.pdf)",
@@ -113,33 +118,38 @@ const translations: Record<Language, Translations> = {
     hireMe: "Hire Me",
 
     // Hero
-    heroSub: "I am a Frontend Developer & UI/UX Designer meticulously building highly digital, pixel-perfect, and motion-rich visual web interfaces.",
+    heroSub: "Frontend Developer & UI/UX Designer crafting pixel-perfect, motion-rich web interfaces and interactive digital products.",
     heroRole: "Frontend Developer & UI/UX Designer",
-    cmdButton: "Initiate AI Clone",
-    locationLabel: "current location",
+    cmdButton: "Initiate AI Assistant",
+    locationLabel: "location",
     locationValue: "Indonesia",
     availabilityLabel: "availability",
     availabilityValue: "● Active For Projects",
     scrollExplore: "scroll to explore",
 
     // About Section
-    aboutTag: "// COMPREHENSIVE ABOUT",
-    aboutTitle: "BACKGROUND & METHODOLOGY",
+    aboutTag: "// ABOUT",
+    aboutTitle: "BACKGROUND",
     philosophyTag: "PHILOSOPHY",
-    hiTitle: "Hi, I'm Ilhan —",
-    bioParagraph: "A passionate Creative Developer & UI/UX Designer specializing in building high-end digital experiences. I merge technical precision with aesthetic elegance to craft software that feels alive.",
-    metricsTag: "METRICS",
-    metric1Label: "YEARS EXP",
+    hiTitle: "CREATIVE ENGINEERING —",
+    bioParagraph: "Crafting high-end digital experiences with technical precision and aesthetic elegance to create software that feels responsive and alive.",
+    metricsTag: "EXPERIENCE",
+    metric1Label: "JOURNEY",
+    experienceTitle: "Practical Experience",
+    experienceParagraph: "Built hands-on expertise through an internship, a client freelance project, and personal web products during college.",
+    tagInternship: "Industry Internship",
+    tagFreelance: "Freelance Client Work",
+    tagPersonal: "Personal Builds & Projects",
     metric2Label: "COMPLETED WORKS",
     metric3Label: "CLIENT SATISFACTION",
     toolkitTag: "TOOLKIT",
-    processTag: "PROCESS",
-    process1Title: "01 / Architecture & UI Strategy",
-    process1Desc: "Designing system layout hierarchies, typography scales, and modular design tokens prior to code implementation.",
-    process2Title: "02 / Interactive Engineering",
-    process2Desc: "Building fluid component architectures with React, TypeScript, and Tailwind CSS powered by motion physics.",
-    process3Title: "03 / Optimization & Polish",
-    process3Desc: "Fine-tuning performance metrics, accessibility contrast, micro-interactions, and visual responsiveness.",
+    processTag: "ENGINEERING FOCUS",
+    process1Title: "Performance & Precision",
+    process1Desc: "Building pixel-perfect web applications with clean component architecture, 60fps motion physics, and instant responsiveness.",
+    process2Title: "Design System Architecture",
+    process2Desc: "Translating complex functional requirements into intuitive, cohesive UI systems with responsive layouts and crisp typography.",
+    process3Title: "User Experience Craft",
+    process3Desc: "Focusing on human-centric micro-interactions, smooth user flows, and accessible visual ergonomics.",
 
     // Bento Projects
     worksTag: "// FEATURED WORKS",
@@ -167,9 +177,9 @@ const translations: Record<Language, Translations> = {
     browseLive: "Browse Live",
 
     // Terminal / AI Chatbot
-    aiTitle: "Ilhan AI",
+    aiTitle: "Assistant AI",
     aiStatus: "online assistant",
-    aiWelcome: "Hello! I'm Ilhan's AI Clone. I know everything about his active works, workflows, and development toolkit. How can I facilitate your team's vision today?",
+    aiWelcome: "Hello! I'm the digital assistant. I can answer questions about active projects, workflows, and technical stack. How can I help you?",
     askPlaceholder: "Ask me anything, e.g. 'What is your core tech stack?'",
     quickPrompt1: "Active Projects",
     quickPrompt1Text: "Show me your featured design projects",
@@ -183,18 +193,18 @@ const translations: Record<Language, Translations> = {
     // Footer
     nextDest: "// HAVE A PROJECT IN MIND?",
     ctaHeading: "LET'S WORK TOGETHER",
-    ctaSubheading: "Got a crazy idea, a complex product, or a design system challenge? Drop me a line and let's build something remarkable.",
+    ctaSubheading: "Got an idea, a complex product, or a design system challenge? Drop a line and let's build something remarkable.",
     localTimeLabel: "Local Time in Indonesia",
-    statusText: "Currently brewing fresh coffee ☕ • Open for Q3/Q4 Projects",
+    statusText: "Open for Q3/Q4 Projects",
     clickToCopy: "Click to copy email",
     copiedText: "Copied! ✌️",
     codedWith: "Meticulously coded in React with Motion & Tailwind CSS",
-    rightsPreserved: "ILHAN H. JULDAN • INDONESIA"
+    rightsPreserved: "ALL RIGHTS RESERVED • INDONESIA"
   },
 
   ID: {
     // Nav & Header
-    portfolioVer: "ILHAN H. JULDAN // PORTOFOLIO V3",
+    portfolioVer: "PORTOFOLIO // V3.0",
     botButton: "Ask Me",
     cvButton: "Unduh CV",
     cvFeedback: "Mengekstrak berkas CV (Ilhan_Zuldan_CV.pdf)",
@@ -205,33 +215,38 @@ const translations: Record<Language, Translations> = {
     hireMe: "Rekrut Saya",
 
     // Hero
-    heroSub: "Saya seorang Pengembang Frontend & Desainer UI/UX yang membangun antarmuka web interaktif dengan presisi piksel tinggi dan animasi yang halus.",
+    heroSub: "Pengembang Frontend & Desainer UI/UX yang membangun antarmuka web interaktif dengan presisi piksel dan animasi yang halus.",
     heroRole: "Pengembang Frontend & Desainer UI/UX",
     cmdButton: "Buka AI Asisten",
-    locationLabel: "lokasi saat ini",
+    locationLabel: "lokasi",
     locationValue: "Indonesia",
     availabilityLabel: "ketersediaan",
     availabilityValue: "● Terbuka Untuk Proyek",
     scrollExplore: "gulir untuk menjelajah",
 
     // About Section
-    aboutTag: "// TENTANG SAYA",
-    aboutTitle: "LATAR BELAKANG & METODOLOGI",
+    aboutTag: "// TENTANG",
+    aboutTitle: "LATAR BELAKANG",
     philosophyTag: "FILOSOFI",
-    hiTitle: "Halo, Saya Ilhan —",
-    bioParagraph: "Pengembang Kreatif & Desainer UI/UX yang berdedikasi menciptakan pengalaman digital kelas atas. Saya memadukan presisi teknis dengan estetika modern untuk menghadirkan perangkat lunak yang hidup.",
-    metricsTag: "METRIK",
-    metric1Label: "TAHUN PENGALAMAN",
+    hiTitle: "REKAYASA KREATIF —",
+    bioParagraph: "Menciptakan pengalaman digital kelas atas dengan presisi teknis dan estetika modern untuk menghadirkan perangkat lunak yang responsif.",
+    metricsTag: "PENGALAMAN",
+    metric1Label: "PERJALANAN",
+    experienceTitle: "Pengalaman Praktis",
+    experienceParagraph: "Mengembangkan keterampilan nyata melalui magang, proyek lepas klien, dan pembuatan berbagai aplikasi web selama masa kuliah.",
+    tagInternship: "Magang Industri",
+    tagFreelance: "Proyek Freelance Klien",
+    tagPersonal: "Proyek Pribadi & Perkuliahan",
     metric2Label: "PROYEK SELESAI",
     metric3Label: "KEPUASAN KLIEN",
     toolkitTag: "ALAT & TEKNOLOGI",
-    processTag: "PROSES KERJA",
-    process1Title: "01 / Arsitektur & Strategi UI",
-    process1Desc: "Merancang hirarki tata letak sistem, skala tipografi, dan token desain modular sebelum implementasi kode.",
-    process2Title: "02 / Rekayasa Interaktif",
-    process2Desc: "Membangun arsitektur komponen responsif menggunakan React, TypeScript, dan Tailwind CSS dengan fisika animasi mutakhir.",
-    process3Title: "03 / Optimasi & Penyempurnaan",
-    process3Desc: "Mengoptimalkan performa, kontras aksesibilitas, mikro-interaksi, dan ketajaman tata letak visual.",
+    processTag: "FOKUS REKAYASA",
+    process1Title: "Performa & Presisi",
+    process1Desc: "Membangun aplikasi web presisi piksel dengan arsitektur komponen bersih, animasi 60fps, dan responsivitas instan.",
+    process2Title: "Arsitektur Sistem Desain",
+    process2Desc: "Mengubah kebutuhan fungsi kompleks menjadi sistem antarmuka yang intuitif dan terstruktur dengan tata letak responsif.",
+    process3Title: "Kualitas Pengalaman Pengguna",
+    process3Desc: "Fokus pada mikro-interaksi yang ramah pengguna, alur navigasi yang lancar, dan estetika visual yang nyaman.",
 
     // Bento Projects
     worksTag: "// KARYA UNGGULAN",
@@ -259,29 +274,29 @@ const translations: Record<Language, Translations> = {
     browseLive: "Buka Aplikasi Live",
 
     // Terminal / AI Chatbot
-    aiTitle: "Ilhan AI",
+    aiTitle: "AI Asisten",
     aiStatus: "asisten online",
-    aiWelcome: "Halo! Saya Kloning AI Ilhan. Saya mengetahui semua tentang proyek aktif, alur kerja, dan teknologi yang dikuasai Ilhan. Ada yang bisa saya bantu hari ini?",
+    aiWelcome: "Halo! Saya asisten digital. Saya mengetahui tentang proyek aktif, alur kerja, dan teknologi yang dikuasai. Ada yang bisa saya bantu?",
     askPlaceholder: "Tanyakan apa saja, contoh: 'Apa saja teknologi utamamu?'",
     quickPrompt1: "Proyek Aktif",
-    quickPrompt1Text: "Tampilkan proyek desain unggulanmu",
+    quickPrompt1Text: "Tampilkan proyek desain unggulan",
     quickPrompt2: "Teknologi Utama",
     quickPrompt2Text: "Apa saja perangkat utama pengembangannya?",
     quickPrompt3: "Ketersediaan",
-    quickPrompt3Text: "Apakah kamu menerima kontrak freelance atau posisi full-time?",
+    quickPrompt3Text: "Apakah menerima kontrak freelance atau posisi full-time?",
     quickPrompt4: "Filosofi",
-    quickPrompt4Text: "Ceritakan filosofimu tentang pengembangan kreatif",
+    quickPrompt4Text: "Ceritakan filosofi tentang pengembangan kreatif",
 
     // Footer
     nextDest: "// ADA PROYEK DALAM PIKIRAN?",
     ctaHeading: "MARI BEKERJA SAMA",
     ctaSubheading: "Punya ide menarik, produk kompleks, atau tantangan desain sistem? Kirim pesan dan mari ciptakan sesuatu yang luar biasa.",
     localTimeLabel: "Waktu Lokal di Indonesia",
-    statusText: "Sedang menyeduh kopi segar ☕ • Terbuka Proyek Q3/Q4",
+    statusText: "Terbuka Proyek Q3/Q4",
     clickToCopy: "Klik untuk salin email",
     copiedText: "Tersalin! ✌️",
     codedWith: "Dirancang presisi menggunakan React, Motion & Tailwind CSS",
-    rightsPreserved: "ILHAN H. JULDAN • INDONESIA"
+    rightsPreserved: "HAK CIPTA DILINDUNGI • INDONESIA"
   }
 };
 

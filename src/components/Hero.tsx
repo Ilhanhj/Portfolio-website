@@ -83,22 +83,6 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
   return (
     <section id="hero" className="relative w-full min-h-screen bg-transparent text-white flex flex-col justify-between px-6 pt-24 pb-10 md:px-14 md:pt-28 md:pb-12 select-none overflow-hidden z-10">
       
-      {/* Top Banner Status Bar with Pastel Badge */}
-      <div className="w-full flex items-center justify-between text-neutral-400 font-mono text-[11px] tracking-widest uppercase border-b border-white/10 pb-4">
-        <div className="flex items-center gap-2.5">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-          </span>
-          <span className="text-white font-medium">{t.portfolioVer}</span>
-        </div>
-        
-        <div className="hidden sm:flex items-center gap-2 text-amber-300/80 bg-amber-400/10 border border-amber-400/20 px-3 py-0.5 rounded-full text-[10px]">
-          <Sparkles size={11} className="text-amber-400" />
-          <span>CREATIVE DEV &amp; UI ARCHITECT</span>
-        </div>
-      </div>
-
       {/* Asymmetric Core Hero Grid */}
       <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-8 items-center my-auto pt-8">
         
@@ -168,18 +152,6 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
       {/* Footer Details: Social Handles & Scroll Indication */}
       <footer className="w-full flex flex-col sm:flex-row items-center justify-between gap-5 mt-auto z-10 pt-8 border-t border-white/10">
         
-        {/* Dynamic developer stats */}
-        <div className="hidden lg:flex items-center gap-12 text-left">
-          <div>
-            <p className="font-mono text-[8px] text-neutral-400 tracking-widest uppercase">{t.locationLabel}</p>
-            <p className="font-sans text-xs text-neutral-200 font-medium mt-1">{t.locationValue}</p>
-          </div>
-          <div>
-            <p className="font-mono text-[8px] text-neutral-400 tracking-widest uppercase">{t.availabilityLabel}</p>
-            <p className="font-sans text-xs text-emerald-400 font-semibold mt-1">{t.availabilityValue}</p>
-          </div>
-        </div>
-
         {/* Social Link Badge Columns with Magnetic Sprung feedback */}
         <div className="flex items-center gap-6">
           <Magnetic strength={0.4}>

@@ -16,6 +16,7 @@ export interface Project extends ProjectId {
   visualType: 'sphere' | 'noise' | 'waves' | 'grid'; // Pure interactive CSS/Canvas visuals
   accentColor: string;
   imageUrl?: string;
+  link?: string;
 }
 
 export interface Skill {

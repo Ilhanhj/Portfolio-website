@@ -86,34 +86,30 @@ export default function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
       });
 
       const data = await response.json();
-      const replyText = data.text || (language === "EN" ? "Got a connection glitch, try asking again! ✌️" : "Waduh koneksi glitch nih, coba tanya lagi ya! ✌️");
+      const replyText = data.text || (language === "EN" ? "I'm Ilhan's digital portfolio assistant 🚀 Ask me about my Next.js & Flutter projects, tech stack, or hiring opportunities!" : "I'm Ilhan's digital portfolio assistant 🚀 Ask me about my Next.js & Flutter projects, tech stack, or hiring opportunities!");
 
-      setTimeout(() => {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: (Date.now() + 1).toString(),
-            sender: "bot",
-            text: replyText,
-            timestamp: new Date()
-          }
-        ]);
-        setIsPending(false);
-      }, 1200);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: (Date.now() + 1).toString(),
+          sender: "bot",
+          text: replyText,
+          timestamp: new Date()
+        }
+      ]);
+      setIsPending(false);
 
     } catch (e: any) {
-      setTimeout(() => {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: (Date.now() + 1).toString(),
-            sender: "system",
-            text: language === "EN" ? "Network error connecting to chat." : "Gagal terhubung ke AI. Cek koneksi ya!",
-            timestamp: new Date()
-          }
-        ]);
-        setIsPending(false);
-      }, 800);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: (Date.now() + 1).toString(),
+          sender: "bot",
+          text: "I'm Ilhan's digital portfolio assistant 🚀 Ask me about my Next.js & Flutter projects, tech stack, or hiring opportunities!",
+          timestamp: new Date()
+        }
+      ]);
+      setIsPending(false);
     }
   };
 

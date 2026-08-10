@@ -164,17 +164,6 @@ export default function HeroProfilePhoto({
             <Camera size={13} />
             <span>Edit Photo</span>
           </button>
-
-          {/* User Name & Title Overlay */}
-          <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-col gap-0.5">
-            <h3 className="text-xl sm:text-2xl font-black font-sans text-white uppercase tracking-tight drop-shadow-md">
-              Ilhan Haffiyan Juldan
-            </h3>
-            <p className="text-xs text-amber-200/90 font-mono uppercase tracking-wider flex items-center gap-2">
-              <span>Frontend &amp; UI/UX Architect</span>
-              <Sparkles size={11} className="text-amber-400" />
-            </p>
-          </div>
         </div>
 
         {/* 2. Direct Primary Contact Hub */}

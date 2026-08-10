@@ -8,7 +8,8 @@ import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
 import { PROJECTS_DATA } from "../data.ts";
 import { Project } from "../types.ts";
 import { useLanguage } from "../context/LanguageContext.tsx";
-import LanguageToggle from "./LanguageToggle.tsx";
+import CursorAwareCard from "./CursorAwareCard.tsx";
+import ProgressiveImage from "./ProgressiveImage.tsx";
 import {
   Search,
   ArrowLeft,
@@ -25,59 +26,58 @@ function GridArchiveCard({
   project,
   index,
   hoveredId,
-  setHoveredId,
-  setCursorLabel
+  setHoveredId
 }: {
   project: Project;
   index: number;
   hoveredId: string | null;
   setHoveredId: (id: string | null) => void;
-  setCursorLabel: (label: string) => void;
   key?: React.Key;
 }) {
+  const cardRef = useRef<HTMLDivElement>(null);
   const isHovered = hoveredId === project.id;
   const isDimmed = hoveredId !== null && !isHovered;
 
-  // Alternate playful tilt physics on hover
-  const tiltClass = index % 2 === 0 ? "group-hover:-rotate-2" : "group-hover:rotate-2";
+  // Per-card scroll progress for viewport spotlight
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"]
+  });
+
+  const scale = useTransform(scrollYProgress, [0, 0.35, 0.5, 0.65, 1], [0.92, 0.98, 1, 0.98, 0.92]);
+  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [0.5, 0.9, 1, 0.9, 0.5]);
 
   return (
     <motion.div
+      ref={cardRef}
       layout
-      initial={{ opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ type: "spring", stiffness: 200, damping: 18, delay: (index % 3) * 0.08 }}
-      onMouseEnter={() => {
-        setHoveredId(project.id);
-        setCursorLabel(`${project.title.toUpperCase()} // ${project.year} ↗`);
-      }}
-      onMouseLeave={() => {
-        setHoveredId(null);
-        setCursorLabel("EXPLORE // PARALLAX GRID ✦");
-      }}
-      className={`relative w-full flex flex-col gap-3 group transition-all duration-500 ease-out ${
-        isDimmed ? "opacity-30 scale-[0.97] blur-[0.5px]" : "opacity-100 scale-100 z-10"
+      style={{ scale, opacity }}
+      onMouseEnter={() => setHoveredId(project.id)}
+      onMouseLeave={() => setHoveredId(null)}
+      className={`relative w-full flex flex-col gap-3 group cursor-pointer transition-opacity duration-300 ${
+        isDimmed ? "opacity-30" : "opacity-100 z-10"
       }`}
     >
-      {/* STRICT 16:9 LANDSCAPE IMAGE CONTAINER */}
-      <div
-        className={`relative w-full aspect-video rounded-3xl overflow-hidden border bg-neutral-950 shadow-xl transition-all duration-500 ease-out ${
+      {/* STRICT 16:9 LANDSCAPE IMAGE CONTAINER WITH CURSOR-AWARE GLARE */}
+      <CursorAwareCard
+        dataCursor="view"
+        glareColor="rgba(251, 191, 36, 0.18)"
+        className={`w-full aspect-video rounded-3xl ${
           isHovered
-            ? `scale-[1.04] border-amber-400/80 shadow-[0_20px_50px_rgba(251,191,36,0.2)] ${tiltClass}`
+            ? "border-amber-400/80 shadow-[0_20px_50px_rgba(251,191,36,0.2)]"
             : "border-white/15 hover:border-amber-400/30 shadow-lg"
         }`}
       >
         {/* Background Image */}
-        <img
+        <ProgressiveImage
           src={project.imageUrl}
           alt={project.title}
-          className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-out"
-          referrerPolicy="no-referrer"
+          containerClassName="w-full h-full"
+          className="group-hover:scale-108 transition-transform duration-700 ease-out"
         />
 
         {/* Minimal Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/30 group-hover:via-black/10 transition-all duration-500" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/30 group-hover:via-black/10 transition-all duration-500 pointer-events-none" />
 
         {/* Top Minimal Badges */}
         <div className="absolute top-3.5 inset-x-3.5 flex justify-between items-center z-10 pointer-events-none">
@@ -97,8 +97,8 @@ function GridArchiveCard({
               {project.title}
             </h3>
 
-            {/* Seamless Action Buttons */}
-            <div className="flex items-center gap-1.5 shrink-0">
+            {/* Action Links */}
+            <div className="flex items-center gap-1.5 shrink-0 pointer-events-auto">
               <a
                 href="https://github.com/ilhanhj"
                 target="_blank"
@@ -110,7 +110,7 @@ function GridArchiveCard({
                 <Github size={12} />
               </a>
               <a
-                href="https://ilhanhj-portfolio-v2.vercel.app/"
+                href={project.link || "https://ilhanhj-portfolio-v2.vercel.app/"}
                 target="_blank"
                 rel="noreferrer"
                 onClick={(e) => e.stopPropagation()}
@@ -134,7 +134,7 @@ function GridArchiveCard({
             ))}
           </div>
         </div>
-      </div>
+      </CursorAwareCard>
 
       {/* Brief Caption below card */}
       <p className="text-[11px] sm:text-xs text-neutral-400 font-sans font-light leading-relaxed line-clamp-2 px-1 text-left">
@@ -154,22 +154,16 @@ export default function AllProjectsView({ onBack }: AllProjectsViewProps) {
   const [selectedCategory, setSelectedCategory] = useState<"All" | "Web" | "Mobile">("All");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  // Custom Floating Cursor Badge state
-  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
-  const [cursorVisible, setCursorVisible] = useState(false);
-  const [cursorLabel, setCursorLabel] = useState("EXPLORE // PARALLAX GRID ✦");
-
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Parallax Scroll Tracking for multi-speed columns
+  // Parallax Scroll Tracking for 2-column parallax
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"]
   });
 
-  const yCol1 = useTransform(scrollYProgress, [0, 1], [0, -30]);
-  const yCol2 = useTransform(scrollYProgress, [0, 1], [40, -70]);
-  const yCol3 = useTransform(scrollYProgress, [0, 1], [15, -40]);
+  const yCol1 = useTransform(scrollYProgress, [0, 1], [30, -30]);
+  const yCol2 = useTransform(scrollYProgress, [0, 1], [-30, 30]);
 
   // Filter projects by category and search
   const filteredProjects = useMemo(() => {
@@ -189,20 +183,9 @@ export default function AllProjectsView({ onBack }: AllProjectsViewProps) {
     });
   }, [searchQuery, selectedCategory]);
 
-  // Partition projects into 3 columns
-  const col1 = useMemo(() => filteredProjects.filter((_, i) => i % 3 === 0), [filteredProjects]);
-  const col2 = useMemo(() => filteredProjects.filter((_, i) => i % 3 === 1), [filteredProjects]);
-  const col3 = useMemo(() => filteredProjects.filter((_, i) => i % 3 === 2), [filteredProjects]);
-
-  // Track mouse position for custom floating cursor badge
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    setCursorPos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
+  // Partition projects into 2 columns
+  const col1 = useMemo(() => filteredProjects.filter((_, i) => i % 2 === 0), [filteredProjects]);
+  const col2 = useMemo(() => filteredProjects.filter((_, i) => i % 2 === 1), [filteredProjects]);
 
   return (
     <motion.div
@@ -228,8 +211,6 @@ export default function AllProjectsView({ onBack }: AllProjectsViewProps) {
                 <ArrowLeft size={13} className="group-hover:-translate-x-1 transition-transform text-amber-400" />
                 <span>{t.backToHome}</span>
               </button>
-
-              <LanguageToggle />
             </div>
 
             <div className="flex items-center gap-3 mt-1">
@@ -295,34 +276,8 @@ export default function AllProjectsView({ onBack }: AllProjectsViewProps) {
         {/* EXHIBITION WORKSPACE */}
         <div
           ref={containerRef}
-          onMouseMove={handleMouseMove}
-          onMouseEnter={() => {
-            setCursorVisible(true);
-            setCursorLabel("EXPLORE // PARALLAX GRID ✦");
-          }}
-          onMouseLeave={() => setCursorVisible(false)}
           className="relative w-full py-4 min-h-[600px]"
         >
-          {/* Custom Floating Text Badge Cursor */}
-          <AnimatePresence>
-            {cursorVisible && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.15, ease: "easeOut" }}
-                className="pointer-events-none fixed z-50 px-3.5 py-1.5 rounded-full bg-amber-300 text-black text-[10px] font-mono font-bold tracking-wider uppercase shadow-[0_10px_30px_rgba(251,191,36,0.4)] border border-amber-200 flex items-center gap-1.5 whitespace-nowrap -translate-x-1/2 -translate-y-1/2"
-                style={{
-                  left: cursorPos.x + (containerRef.current?.getBoundingClientRect().left || 0),
-                  top: cursorPos.y + (containerRef.current?.getBoundingClientRect().top || 0),
-                }}
-              >
-                <Sparkles size={11} className="text-black animate-spin" />
-                <span>{cursorLabel}</span>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
           {filteredProjects.length === 0 ? (
             <div className="p-16 text-center rounded-3xl border border-white/10 bg-[#0d0d18]/60 backdrop-blur-xl flex flex-col items-center justify-center gap-3 shadow-2xl my-10">
               <Layers className="text-neutral-500 animate-pulse" size={32} />
@@ -331,45 +286,29 @@ export default function AllProjectsView({ onBack }: AllProjectsViewProps) {
               </span>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-start py-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start py-4">
               {/* COLUMN 1 */}
-              <motion.div style={{ y: yCol1 }} className="flex flex-col gap-6 md:gap-8">
+              <motion.div style={{ y: yCol1 }} className="flex flex-col gap-8 md:gap-12">
                 {col1.map((project, idx) => (
                   <GridArchiveCard
                     key={project.id}
                     project={project}
-                    index={idx * 3}
+                    index={idx * 2}
                     hoveredId={hoveredId}
                     setHoveredId={setHoveredId}
-                    setCursorLabel={setCursorLabel}
                   />
                 ))}
               </motion.div>
 
               {/* COLUMN 2 */}
-              <motion.div style={{ y: yCol2 }} className="flex flex-col gap-6 md:gap-8 md:pt-12 lg:pt-16">
+              <motion.div style={{ y: yCol2 }} className="flex flex-col gap-8 md:gap-12">
                 {col2.map((project, idx) => (
                   <GridArchiveCard
                     key={project.id}
                     project={project}
-                    index={idx * 3 + 1}
+                    index={idx * 2 + 1}
                     hoveredId={hoveredId}
                     setHoveredId={setHoveredId}
-                    setCursorLabel={setCursorLabel}
-                  />
-                ))}
-              </motion.div>
-
-              {/* COLUMN 3 */}
-              <motion.div style={{ y: yCol3 }} className="flex flex-col gap-6 md:gap-8 lg:pt-8 hidden lg:flex">
-                {col3.map((project, idx) => (
-                  <GridArchiveCard
-                    key={project.id}
-                    project={project}
-                    index={idx * 3 + 2}
-                    hoveredId={hoveredId}
-                    setHoveredId={setHoveredId}
-                    setCursorLabel={setCursorLabel}
                   />
                 ))}
               </motion.div>

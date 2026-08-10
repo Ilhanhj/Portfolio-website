@@ -3,18 +3,89 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import React from "react";
 import { motion } from "motion/react";
 import { SKILLS_DATA } from "../data.ts";
 import { useLanguage } from "../context/LanguageContext.tsx";
-import { Sparkles, Trophy, Cpu, Code2 } from "lucide-react";
+import { Sparkles, Briefcase, Cpu, Code2 } from "lucide-react";
+import {
+  SiTypescript,
+  SiJavascript,
+  SiHtml5,
+  SiReact,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiTailwindcss,
+  SiFigma,
+  SiGit,
+  SiFlutter,
+  SiWordpress,
+} from "react-icons/si";
 
-const PASTEL_TAG_COLORS = [
-  "hover:border-amber-400/50 hover:bg-amber-400/10 hover:text-amber-300",
-  "hover:border-rose-400/50 hover:bg-rose-400/10 hover:text-rose-300",
-  "hover:border-sky-400/50 hover:bg-sky-400/10 hover:text-sky-300",
-  "hover:border-emerald-400/50 hover:bg-emerald-400/10 hover:text-emerald-300",
-  "hover:border-purple-400/50 hover:bg-purple-400/10 hover:text-purple-300",
-];
+const SKILL_ICONS: Record<
+  string,
+  {
+    Icon: React.ComponentType<{ className?: string }>;
+    brandHoverColor: string;
+    hoverBorder: string;
+  }
+> = {
+  "TypeScript": {
+    Icon: SiTypescript,
+    brandHoverColor: "group-hover/skill:text-[#3178C6]",
+    hoverBorder: "hover:border-[#3178C6]/60 hover:shadow-[0_0_22px_rgba(49,120,198,0.3)]",
+  },
+  "JavaScript (ES6+)": {
+    Icon: SiJavascript,
+    brandHoverColor: "group-hover/skill:text-[#F7DF1E]",
+    hoverBorder: "hover:border-[#F7DF1E]/60 hover:shadow-[0_0_22px_rgba(247,223,30,0.3)]",
+  },
+  "CSS3 / HTML5": {
+    Icon: SiHtml5,
+    brandHoverColor: "group-hover/skill:text-[#E34F26]",
+    hoverBorder: "hover:border-[#E34F26]/60 hover:shadow-[0_0_22px_rgba(227,79,38,0.3)]",
+  },
+  "React 19": {
+    Icon: SiReact,
+    brandHoverColor: "group-hover/skill:text-[#61DAFB]",
+    hoverBorder: "hover:border-[#61DAFB]/60 hover:shadow-[0_0_22px_rgba(97,218,251,0.3)]",
+  },
+  "Next.js": {
+    Icon: SiNextdotjs,
+    brandHoverColor: "group-hover/skill:text-white",
+    hoverBorder: "hover:border-white/60 hover:shadow-[0_0_22px_rgba(255,255,255,0.3)]",
+  },
+  "Express / Node.js": {
+    Icon: SiNodedotjs,
+    brandHoverColor: "group-hover/skill:text-[#5FA04E]",
+    hoverBorder: "hover:border-[#5FA04E]/60 hover:shadow-[0_0_22px_rgba(95,160,78,0.3)]",
+  },
+  "Flutter": {
+    Icon: SiFlutter,
+    brandHoverColor: "group-hover/skill:text-[#54C5F8]",
+    hoverBorder: "hover:border-[#54C5F8]/60 hover:shadow-[0_0_22px_rgba(84,197,248,0.3)]",
+  },
+  "Tailwind CSS": {
+    Icon: SiTailwindcss,
+    brandHoverColor: "group-hover/skill:text-[#06B6D4]",
+    hoverBorder: "hover:border-[#06B6D4]/60 hover:shadow-[0_0_22px_rgba(6,182,212,0.3)]",
+  },
+  "Figma": {
+    Icon: SiFigma,
+    brandHoverColor: "group-hover/skill:text-[#F24E1E]",
+    hoverBorder: "hover:border-[#F24E1E]/60 hover:shadow-[0_0_22px_rgba(242,78,30,0.3)]",
+  },
+  "WordPress": {
+    Icon: SiWordpress,
+    brandHoverColor: "group-hover/skill:text-[#21759B]",
+    hoverBorder: "hover:border-[#21759B]/60 hover:shadow-[0_0_22px_rgba(33,117,155,0.3)]",
+  },
+  "Git / CI CD": {
+    Icon: SiGit,
+    brandHoverColor: "group-hover/skill:text-[#F05032]",
+    hoverBorder: "hover:border-[#F05032]/60 hover:shadow-[0_0_22px_rgba(240,80,50,0.3)]",
+  },
+};
 
 export default function About() {
   const { t } = useLanguage();
@@ -89,30 +160,43 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Card 2: Trophy Stats */}
+          {/* Card 2: Real Experience Highlights */}
           <motion.div
             variants={itemVariants}
             className="md:col-span-4 p-8 md:p-10 rounded-3xl bg-[#0d0d18]/70 backdrop-blur-xl border border-white/10 hover:border-rose-400/40 transition-all duration-300 flex flex-col justify-between group shadow-2xl hover:shadow-[0_15px_40px_rgba(251,113,133,0.12)]"
           >
             <div className="flex justify-between items-start">
               <span className="p-3 bg-rose-400/10 border border-rose-400/20 rounded-2xl text-rose-300 group-hover:scale-110 transition-transform">
-                <Trophy size={18} />
+                <Briefcase size={18} />
               </span>
               <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-rose-400/80">
                 {t.metricsTag}
               </span>
             </div>
 
-            <div className="mt-10 md:mt-20 text-left">
-              <span className="text-6xl md:text-7xl font-sans font-black bg-gradient-to-r from-amber-200 via-rose-200 to-emerald-200 bg-clip-text text-transparent">
-                03+
-              </span>
-              <p className="font-mono text-[9px] text-neutral-400 tracking-widest uppercase mt-3">
-                {t.metric1Label}
+            <div className="mt-8 text-left flex flex-col gap-3">
+              <h3 className="text-xl font-sans font-bold text-white tracking-tight">
+                {t.experienceTitle}
+              </h3>
+
+              <p className="text-neutral-300 text-xs sm:text-sm font-sans font-light leading-relaxed">
+                {t.experienceParagraph}
               </p>
-              <p className="text-neutral-300 text-xs font-sans font-light mt-2 leading-relaxed">
-                Refining details, fixing typos, and pursuing pixel-perfect standards since day one.
-              </p>
+
+              <div className="flex flex-col gap-2 pt-3 border-t border-white/10 font-mono text-[11px] text-neutral-300">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-amber-400 shrink-0" />
+                  <span>{t.tagInternship}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-rose-400 shrink-0" />
+                  <span>{t.tagFreelance}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
+                  <span>{t.tagPersonal}</span>
+                </div>
+              </div>
             </div>
           </motion.div>
 
@@ -134,23 +218,32 @@ export default function About() {
               <h4 className="font-sans font-semibold text-sm tracking-wide uppercase text-neutral-300 mb-4">
                 Technical Stack
               </h4>
-              <div className="flex flex-wrap gap-2 justify-start">
+              <div className="flex flex-wrap gap-2.5 justify-start">
                 {SKILLS_DATA.map((skill, i) => {
-                  const colorClass = PASTEL_TAG_COLORS[i % PASTEL_TAG_COLORS.length];
+                  const config = SKILL_ICONS[skill.name];
+                  const SkillIcon = config?.Icon;
+                  const brandHoverColor = config?.brandHoverColor || "group-hover/skill:text-amber-300";
+                  const hoverBorder = config?.hoverBorder || "hover:border-amber-400/50 hover:shadow-[0_0_20px_rgba(251,191,36,0.2)]";
+
                   return (
-                    <span
+                    <div
                       key={i}
-                      className={`px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md font-mono text-[10px] tracking-wide text-neutral-300 transition-all cursor-default ${colorClass}`}
+                      className={`group/skill px-3.5 py-2 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md flex items-center gap-2.5 transition-all duration-300 cursor-default hover:scale-105 hover:bg-white/10 ${hoverBorder}`}
                     >
-                      {skill.name}
-                    </span>
+                      {SkillIcon && (
+                        <SkillIcon className={`w-4 h-4 text-neutral-400 transition-all duration-300 ease-out group-hover/skill:scale-115 ${brandHoverColor}`} />
+                      )}
+                      <span className="font-mono text-[11px] tracking-wide text-neutral-400 group-hover/skill:text-white transition-colors duration-300">
+                        {skill.name}
+                      </span>
+                    </div>
                   );
                 })}
               </div>
             </div>
           </motion.div>
 
-          {/* Card 4: Detailed Workflow Core */}
+          {/* Card 4: Detailed Engineering Focus Pillars */}
           <motion.div
             variants={itemVariants}
             className="md:col-span-7 p-8 md:p-10 rounded-3xl bg-[#0d0d18]/70 backdrop-blur-xl border border-white/10 hover:border-emerald-400/40 transition-all duration-300 flex flex-col justify-between shadow-2xl hover:shadow-[0_15px_40px_rgba(52,211,153,0.12)] group"
@@ -164,16 +257,20 @@ export default function About() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-10">
-              <div className="text-left">
-                <span className="font-mono text-[10px] text-amber-400 uppercase">{t.process1Title}</span>
-                <p className="text-neutral-300 text-xs font-sans font-light mt-1 leading-relaxed">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-8">
+              <div className="text-left flex flex-col gap-2">
+                <span className="font-sans font-bold text-base md:text-lg text-amber-300 tracking-wide">
+                  {t.process1Title}
+                </span>
+                <p className="text-neutral-200 text-xs sm:text-sm font-sans font-light leading-relaxed">
                   {t.process1Desc}
                 </p>
               </div>
-              <div className="text-left">
-                <span className="font-mono text-[10px] text-emerald-400 uppercase">{t.process2Title}</span>
-                <p className="text-neutral-300 text-xs font-sans font-light mt-1 leading-relaxed">
+              <div className="text-left flex flex-col gap-2">
+                <span className="font-sans font-bold text-base md:text-lg text-emerald-300 tracking-wide">
+                  {t.process2Title}
+                </span>
+                <p className="text-neutral-200 text-xs sm:text-sm font-sans font-light leading-relaxed">
                   {t.process2Desc}
                 </p>
               </div>

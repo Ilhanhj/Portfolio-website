@@ -3,48 +3,50 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { useEffect, useState, useRef } from "react";
 
 export default function CustomCursor() {
+  const cursorRef = useRef<HTMLDivElement>(null);
   const [cursorType, setCursorType] = useState<"default" | "hover" | "view">("default");
   const [isVisible, setIsVisible] = useState(false);
 
-  // Motion values to track physical coordinates smoothly
-  const mouseX = useMotionValue(-100);
-  const mouseY = useMotionValue(-100);
-
-  // Butter-smooth spring options
-  const springOptions = { damping: 30, stiffness: 350, mass: 0.6 };
-  const cursorX = useSpring(mouseX, springOptions);
-  const cursorY = useSpring(mouseY, springOptions);
-
   useEffect(() => {
+    let animationFrameId: number;
+    let targetX = -100;
+    let targetY = -100;
+    let currentX = -100;
+    let currentY = -100;
+
+    // Smooth lerp for ultra-fluid cursor movement
+    const updatePosition = () => {
+      currentX += (targetX - currentX) * 0.35;
+      currentY += (targetY - currentY) * 0.35;
+
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0px) translate(-50%, -50%)`;
+      }
+      animationFrameId = requestAnimationFrame(updatePosition);
+    };
+
+    animationFrameId = requestAnimationFrame(updatePosition);
+
     const handleMouseMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
+      targetX = e.clientX;
+      targetY = e.clientY;
       if (!isVisible) setIsVisible(true);
     };
 
-    const handleMouseLeave = () => {
-      setIsVisible(false);
-    };
+    const handleMouseLeave = () => setIsVisible(false);
+    const handleMouseEnter = () => setIsVisible(true);
 
-    const handleMouseEnter = () => {
-      setIsVisible(true);
-    };
-
-    // Attach listeners
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mouseenter", handleMouseEnter);
 
-    // Dynamic hover detection for cursor feedback
     const handleHoverStart = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       if (!target) return;
       
-      // Determine cursor context: view for links/cards, hover for normal buttons
       if (target.closest("[data-cursor='view']")) {
         setCursorType("view");
       } else if (
@@ -60,54 +62,43 @@ export default function CustomCursor() {
       }
     };
 
-    const handleScroll = () => {
-      // Re-trigger simple bounds check
-      setCursorType("default");
-    };
-
-    document.addEventListener("mouseover", handleHoverStart);
-    window.addEventListener("scroll", handleScroll);
+    document.addEventListener("mouseover", handleHoverStart, { passive: true });
 
     return () => {
+      cancelAnimationFrame(animationFrameId);
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
       document.removeEventListener("mouseover", handleHoverStart);
-      window.removeEventListener("scroll", handleScroll);
     };
-  }, [mouseX, mouseY, isVisible]);
+  }, [isVisible]);
 
   if (!isVisible) return null;
 
   return (
-    <motion.div
-      id="custom-cursor-core"
-      className="fixed top-0 left-0 pointer-events-none z-50 mix-blend-difference hidden md:block"
+    <div
+      ref={cursorRef}
+      className="fixed top-0 left-0 pointer-events-none z-50 hidden md:block will-change-transform cursor-blend-dot"
       style={{
-        x: cursorX,
-        y: cursorY,
-        translateX: "-50%",
-        translateY: "-50%",
+        transform: "translate3d(-100px, -100px, 0px) translate(-50%, -50%)",
       }}
     >
-      <motion.div
-        animate={{
-          scale: cursorType === "view" ? 4 : cursorType === "hover" ? 2.2 : 1,
-          backgroundColor: cursorType === "view" ? "rgba(255, 255, 255, 0.95)" : "rgb(255, 255, 255)"
-        }}
-        transition={{ type: "spring", stiffness: 350, damping: 25, mass: 0.5 }}
-        className="w-4 h-4 rounded-full flex items-center justify-center relative shadow-sm"
+      <div
+        className={`rounded-full flex items-center justify-center transition-all duration-300 ease-out border shadow-2xl ${
+          cursorType === "view"
+            ? "w-14 h-14 bg-white text-black border-white shadow-[0_0_25px_rgba(255,255,255,0.6)] scale-100"
+            : cursorType === "hover"
+            ? "w-10 h-10 bg-white/90 border-white scale-100"
+            : "w-4 h-4 bg-white border-white scale-100"
+        }`}
       >
         {cursorType === "view" && (
-          <motion.span 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-[3px] text-black font-mono tracking-widest font-bold uppercase"
-          >
-            view
-          </motion.span>
+          <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-black">
+            VIEW
+          </span>
         )}
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }
+
