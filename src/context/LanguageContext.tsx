@@ -20,6 +20,7 @@ export interface Translations {
   hireMe: string;
   
   // Hero
+  heroBadge: string;
   heroSub: string;
   heroRole: string;
   cmdButton: string;
@@ -107,7 +108,7 @@ export interface Translations {
 const translations: Record<Language, Translations> = {
   EN: {
     // Nav & Header
-    portfolioVer: "PORTFOLIO // V3.0",
+    portfolioVer: "PORTFOLIO ",
     botButton: "Ask Me",
     cvButton: "Download CV",
     cvFeedback: "Simulating CV Download (Ilhan_Zuldan_CV.pdf)",
@@ -118,7 +119,8 @@ const translations: Record<Language, Translations> = {
     hireMe: "Hire Me",
 
     // Hero
-    heroSub: "Web Developer based in Bandung, Indonesia. Crafting high-performance web applications using Next.js, React, and Flutter — if you can dream it, I can make it.",
+    heroBadge: "Available For New Projects // Bandung, ID",
+    heroSub: "You bring the vision, and I build the experience. I design and code beautifully simple things, and I genuinely love what I do. Just simple like that!",
     heroRole: "Web Developer & Next.js Specialist",
     cmdButton: "Initiate AI Assistant",
     locationLabel: "location",
@@ -129,14 +131,14 @@ const translations: Record<Language, Translations> = {
 
     // About Section
     aboutTag: "// ABOUT ME",
-    aboutTitle: "BACKGROUND & PHILOSOPHY",
+    aboutTitle: "BACKGROUND",
     philosophyTag: "CORE PHILOSOPHY",
-    hiTitle: "IF YOU CAN DREAM IT, I CAN MAKE IT —",
-    bioParagraph: "I'm a Web Developer based in Bandung, Indonesia, specializing in Next.js and modern frontend architectures. When I'm not crafting fluid user interfaces or writing clean code, you'll find me running around town, clearing my mind for the next big build.",
+    hiTitle: "BUILDING DIGITAL PRODUCTS WITH PURPOSE & PRECISION",
+    bioParagraph: "Web developer specialized in Next.js, React, and modern UI architectures. Focused on crafting fast, accessible, and intuitive user experiences that scale.",
     metricsTag: "EXPERIENCE",
     metric1Label: "JOURNEY",
     experienceTitle: "Practical Experience",
-    experienceParagraph: "Built hands-on expertise through an internship, a client freelance project, and personal web products during college.",
+    experienceParagraph: "Built hands-on expertise through an internship, client freelance work, and custom web products.",
     tagInternship: "Industry Internship",
     tagFreelance: "Freelance Client Work",
     tagPersonal: "Personal Builds & Projects",
@@ -144,20 +146,20 @@ const translations: Record<Language, Translations> = {
     metric3Label: "CLIENT SATISFACTION",
     toolkitTag: "TOOLKIT",
     processTag: "ENGINEERING FOCUS",
-    process1Title: "Performance & Precision",
-    process1Desc: "Building pixel-perfect web applications with clean component architecture, 60fps motion physics, and instant responsiveness.",
-    process2Title: "Design System Architecture",
-    process2Desc: "Translating complex functional requirements into intuitive, cohesive UI systems with responsive layouts and crisp typography.",
+    process1Title: "Frontend Excellence",
+    process1Desc: "Clean component architecture, responsive layouts, and fluid 60fps micro-interactions.",
+    process2Title: "Full-Stack Vision",
+    process2Desc: "Seamless API integration, structured data flows, and performance-first engineering.",
     process3Title: "User Experience Craft",
     process3Desc: "Focusing on human-centric micro-interactions, smooth user flows, and accessible visual ergonomics.",
 
     // Bento Projects
     worksTag: "// FEATURED WORKS",
-    worksTitle: "SELECTED PROJECTS & PRODUCTS",
+    worksTitle: "PROJECTS",
     deeperTag: "// DEEPER PORTFOLIO",
     deeperTitle: "Looking for more custom products?",
     deeperDesc: "Browse fully documented source specifications, product stats, and responsive designs inside the exhibition room.",
-    exploreAllBtn: "Explore All Work (6)",
+    exploreAllBtn: "Explore All Work",
 
     // All Projects View
     archiveTitle: "EXHIBITION ARCHIVE",
@@ -204,7 +206,7 @@ const translations: Record<Language, Translations> = {
 
   ID: {
     // Nav & Header
-    portfolioVer: "PORTOFOLIO // V3.0",
+    portfolioVer: "PORTOFOLIO",
     botButton: "Ask Me",
     cvButton: "Unduh CV",
     cvFeedback: "Mengekstrak berkas CV (Ilhan_Zuldan_CV.pdf)",
@@ -215,7 +217,8 @@ const translations: Record<Language, Translations> = {
     hireMe: "Rekrut Saya",
 
     // Hero
-    heroSub: "Web Developer berbasis di Bandung, Indonesia. Mengembangkan aplikasi web performa tinggi dengan Next.js, React, dan Flutter — jika kamu bisa memimpikannya, saya bisa membuatnya.",
+    heroBadge: "Terbuka Untuk Proyek Baru // Bandung, ID",
+    heroSub: "Anda membawa visi, dan saya membangun pengalamannya. Saya merancang dan mengodekan hal-hal yang indah dan sederhana, serta sangat mencintai apa yang saya lakukan. Sesederhana itu!",
     heroRole: "Web Developer & Spesialis Next.js",
     cmdButton: "Buka AI Asisten",
     locationLabel: "lokasi",
@@ -226,14 +229,14 @@ const translations: Record<Language, Translations> = {
 
     // About Section
     aboutTag: "// TENTANG SAYA",
-    aboutTitle: "LATAR BELAKANG & FILOSOFI",
+    aboutTitle: "LATAR BELAKANG",
     philosophyTag: "FILOSOFI UTAMA",
-    hiTitle: "JIKA KAMU BISA MEMIMPIKANNYA, SAYA BISA MEMBUATNYA —",
-    bioParagraph: "Saya seorang Web Developer asal Bandung, Indonesia, berfokus pada Next.js dan arsitektur frontend modern. Saat tidak sedang merancang antarmuka yang mulus atau menulis kode bersih, saya biasanya lari keliling kota, menyegarkan pikiran untuk karya berikutnya.",
+    hiTitle: "MEMBANGUN PRODUK DIGITAL YANG PRESISI & BERDAMPAT",
+    bioParagraph: "Web Developer berfokus pada Next.js, React, dan arsitektur antarmuka modern. Mengutamakan pengalaman pengguna yang cepat, terstruktur, dan intuitif.",
     metricsTag: "PENGALAMAN",
     metric1Label: "PERJALANAN",
     experienceTitle: "Pengalaman Praktis",
-    experienceParagraph: "Mengembangkan keterampilan nyata melalui magang, proyek lepas klien, dan pembuatan berbagai aplikasi web selama masa kuliah.",
+    experienceParagraph: "Mengembangkan keterampilan nyata melalui magang, proyek lepas klien, dan pembuatan aplikasi web mandiri.",
     tagInternship: "Magang Industri",
     tagFreelance: "Proyek Freelance Klien",
     tagPersonal: "Proyek Pribadi & Perkuliahan",
@@ -241,10 +244,10 @@ const translations: Record<Language, Translations> = {
     metric3Label: "KEPUASAN KLIEN",
     toolkitTag: "ALAT & TEKNOLOGI",
     processTag: "FOKUS REKAYASA",
-    process1Title: "Performa & Presisi",
-    process1Desc: "Membangun aplikasi web presisi piksel dengan arsitektur komponen bersih, animasi 60fps, dan responsivitas instan.",
-    process2Title: "Arsitektur Sistem Desain",
-    process2Desc: "Mengubah kebutuhan fungsi kompleks menjadi sistem antarmuka yang intuitif dan terstruktur dengan tata letak responsif.",
+    process1Title: "Keunggulan Frontend",
+    process1Desc: "Arsitektur komponen bersih, tata letak responsif, dan mikro-interaksi 60fps yang mulus.",
+    process2Title: "Visi Full-Stack",
+    process2Desc: "Integrasi API tanpa hambatan, alur data terstruktur, dan rekayasa berorientasi performa.",
     process3Title: "Kualitas Pengalaman Pengguna",
     process3Desc: "Fokus pada mikro-interaksi yang ramah pengguna, alur navigasi yang lancar, dan estetika visual yang nyaman.",
 
@@ -254,7 +257,7 @@ const translations: Record<Language, Translations> = {
     deeperTag: "// PORTOFOLIO LENGKAP",
     deeperTitle: "Mencari lebih banyak produk kustom?",
     deeperDesc: "Jelajahi dokumentasi sumber, statistik produk, dan desain responsif di ruang eksibisi interaktif.",
-    exploreAllBtn: "Jelajahi Semua Karya (6)",
+    exploreAllBtn: "Jelajahi Semua Karya",
 
     // All Projects View
     archiveTitle: "ARSIP EKSIBISI",

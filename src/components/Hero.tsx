@@ -96,7 +96,7 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
           >
             <span className="px-3.5 py-1.5 bg-gradient-to-r from-amber-400/10 via-rose-400/10 to-emerald-400/10 border border-amber-400/30 rounded-full font-mono text-[11px] text-amber-300 uppercase tracking-widest flex items-center gap-2 shadow-sm">
               <Sparkles size={12} className="text-amber-400 animate-spin" style={{ animationDuration: '6s' }} />
-              <span>Ilhan H. Juldan — {t.heroRole}</span>
+              <span>{t.heroBadge}</span>
             </span>
           </motion.div>
 
@@ -104,10 +104,10 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
             variants={containerVariants}
             initial="initial"
             animate="animate"
-            className="text-[10vw] sm:text-[7vw] md:text-[5vw] font-display font-bold tracking-tight leading-[0.98] text-left flex flex-col"
+            className="text-[8vw] sm:text-[6vw] md:text-[4.2vw] font-display font-bold tracking-tight leading-[1.05] text-left flex flex-col"
           >
-            <span>{renderMaskedText("IDEAS BUILT INTO", "IDEAS")}</span>
-            <span>{renderMaskedText("FLUID REALITY.", "REALITY.")}</span>
+            <span>{renderMaskedText("Hi there, I'm Ilhan —", "Ilhan")}</span>
+            <span>{renderMaskedText("Software Engineer.", "Software")}</span>
           </motion.div>
 
           <motion.p

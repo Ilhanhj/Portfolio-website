@@ -7,6 +7,7 @@ import React from "react";
 import { motion } from "motion/react";
 import { SKILLS_DATA } from "../data.ts";
 import { useLanguage } from "../context/LanguageContext.tsx";
+import Experience from "./Experience.tsx";
 import { Sparkles, Briefcase, Cpu, Code2 } from "lucide-react";
 import {
   SiTypescript,
@@ -124,7 +125,7 @@ export default function About() {
             </h2>
           </div>
           <p className="text-neutral-300 text-sm max-w-sm font-sans font-light leading-relaxed text-left">
-            Structuring beautiful interactive client journeys by blending solid system foundations with elite design craft.
+            Crafting high-performance digital experiences with clean architecture and refined design principles.
           </p>
         </div>
 
@@ -139,9 +140,11 @@ export default function About() {
           {/* Card 1: Short Confident Bio */}
           <motion.div
             variants={itemVariants}
-            className="md:col-span-8 p-8 md:p-12 rounded-3xl bg-[#0d0d18]/70 backdrop-blur-xl border border-white/10 hover:border-amber-400/40 transition-all duration-300 flex flex-col justify-between group shadow-2xl hover:shadow-[0_15px_40px_rgba(251,191,36,0.12)]"
+            className="md:col-span-12 p-8 md:p-12 rounded-3xl bg-[#0d0d18]/70 backdrop-blur-xl border border-white/10 hover:border-amber-400/40 transition-all duration-300 flex flex-col justify-between group shadow-2xl hover:shadow-[0_15px_40px_rgba(251,191,36,0.12)] relative overflow-hidden"
           >
-            <div className="flex justify-between items-start">
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-amber-500/10 blur-3xl rounded-full pointer-events-none group-hover:bg-amber-500/20 transition-all duration-500" />
+
+            <div className="flex justify-between items-start z-10">
               <span className="p-3 bg-amber-400/10 border border-amber-400/20 rounded-2xl text-amber-300 group-hover:scale-110 transition-transform">
                 <Sparkles size={18} />
               </span>
@@ -150,85 +153,13 @@ export default function About() {
               </span>
             </div>
 
-            <div className="mt-8 text-left">
-              <h3 className="text-xl md:text-2xl font-semibold tracking-wide uppercase text-neutral-100">
+            <div className="mt-8 text-left z-10 max-w-4xl">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold tracking-tight uppercase text-white leading-tight">
                 {t.hiTitle}
               </h3>
-              <p className="text-neutral-300 text-md md:text-lg font-light leading-relaxed mt-4">
+              <p className="text-neutral-300 text-base md:text-xl font-light leading-relaxed mt-4">
                 {t.bioParagraph}
               </p>
-            </div>
-          </motion.div>
-
-          {/* Card 2: Real Experience Highlights */}
-          <motion.div
-            variants={itemVariants}
-            className="md:col-span-4 p-8 md:p-10 rounded-3xl bg-[#0d0d18]/70 backdrop-blur-xl border border-white/10 hover:border-rose-400/40 transition-all duration-300 flex flex-col justify-between group shadow-2xl hover:shadow-[0_15px_40px_rgba(251,113,133,0.12)] relative overflow-hidden"
-          >
-            {/* Ambient Background Gradient Glow */}
-            <div className="absolute -top-20 -right-20 w-48 h-48 bg-rose-500/10 blur-3xl rounded-full pointer-events-none group-hover:bg-rose-500/20 transition-all duration-500" />
-
-            <div className="flex justify-between items-center z-10">
-              <span className="p-3 bg-rose-400/10 border border-rose-400/20 rounded-2xl text-rose-300 group-hover:scale-110 transition-transform">
-                <Briefcase size={18} />
-              </span>
-              <span className="px-2.5 py-1 bg-rose-500/10 border border-rose-500/20 rounded-full text-[10px] font-mono tracking-wider uppercase text-rose-300 flex items-center gap-1.5">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-rose-400"></span>
-                </span>
-                {t.metricsTag}
-              </span>
-            </div>
-
-            <div className="mt-6 text-left flex flex-col gap-3.5 z-10">
-              <div>
-                <h3 className="text-xl font-sans font-bold text-white tracking-tight group-hover:text-rose-200 transition-colors">
-                  {t.experienceTitle}
-                </h3>
-                <p className="text-neutral-300 text-xs sm:text-sm font-sans font-light leading-relaxed mt-1">
-                  {t.experienceParagraph}
-                </p>
-              </div>
-
-              {/* Enhanced Interactive Experience Pillars */}
-              <div className="flex flex-col gap-2.5 pt-3 border-t border-white/10 font-mono text-[11px]">
-                <div className="group/item p-2.5 rounded-xl bg-white/5 border border-white/5 hover:border-amber-400/30 hover:bg-amber-400/5 transition-all duration-300 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="h-2 w-2 rounded-full bg-amber-400 shrink-0 shadow-[0_0_8px_rgba(251,191,36,0.6)]" />
-                    <span className="text-neutral-200 group-hover/item:text-white transition-colors">{t.tagInternship}</span>
-                  </div>
-                  <span className="text-[10px] text-amber-400/80 font-bold uppercase tracking-wider">Industry</span>
-                </div>
-
-                <div className="group/item p-2.5 rounded-xl bg-white/5 border border-white/5 hover:border-rose-400/30 hover:bg-rose-400/5 transition-all duration-300 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="h-2 w-2 rounded-full bg-rose-400 shrink-0 shadow-[0_0_8px_rgba(251,113,133,0.6)]" />
-                    <span className="text-neutral-200 group-hover/item:text-white transition-colors">{t.tagFreelance}</span>
-                  </div>
-                  <span className="text-[10px] text-rose-400/80 font-bold uppercase tracking-wider">Client</span>
-                </div>
-
-                <div className="group/item p-2.5 rounded-xl bg-white/5 border border-white/5 hover:border-emerald-400/30 hover:bg-emerald-400/5 transition-all duration-300 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
-                    <span className="text-neutral-200 group-hover/item:text-white transition-colors">{t.tagPersonal}</span>
-                  </div>
-                  <span className="text-[10px] text-emerald-400/80 font-bold uppercase tracking-wider">Builds</span>
-                </div>
-              </div>
-
-              {/* Quick Stat Highlights */}
-              <div className="grid grid-cols-2 gap-2 pt-2 text-center font-mono">
-                <div className="p-2 rounded-lg bg-white/[0.03] border border-white/5">
-                  <div className="text-xs font-bold text-rose-300">6+ Products</div>
-                  <div className="text-[9px] text-neutral-400 uppercase tracking-wider">Shipped</div>
-                </div>
-                <div className="p-2 rounded-lg bg-white/[0.03] border border-white/5">
-                  <div className="text-xs font-bold text-amber-300">100% Client</div>
-                  <div className="text-[9px] text-neutral-400 uppercase tracking-wider">Satisfaction</div>
-                </div>
-              </div>
             </div>
           </motion.div>
 
@@ -310,6 +241,9 @@ export default function About() {
           </motion.div>
 
         </motion.div>
+
+        {/* Dedicated High-End Experience Section */}
+        <Experience />
 
       </div>
     </section>
