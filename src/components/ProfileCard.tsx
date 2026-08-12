@@ -8,6 +8,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useLanguage } from "../context/LanguageContext.tsx";
 import LanguageToggle from "./LanguageToggle.tsx";
 import Magnetic from "./Magnetic.tsx";
+
 import {
   FileText,
   Github,
@@ -37,7 +38,7 @@ export interface ProfileCardProps {
 }
 
 export default function ProfileCard({
-  avatarUrl,
+  avatarUrl = "/hero-profile.png",
   name = "Ilhan Haffiyan Juldan",
   role = "Frontend Developer & UI/UX Designer",
   location = "Bandung, Indonesia",

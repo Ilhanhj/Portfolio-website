@@ -6,6 +6,8 @@
 import React, { useState, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useLanguage } from "../context/LanguageContext.tsx";
+
+
 import {
   Mail,
   Copy,
@@ -29,21 +31,22 @@ interface HeroProfilePhotoProps {
 }
 
 export default function HeroProfilePhoto({
-  initialPhotoUrl,
+  initialPhotoUrl = "/hero-profile.png",
   email = "ilhanzuldan11@gmail.com",
   githubUrl = "https://github.com/ilhanhj",
   linkedinUrl = "https://linkedin.com/in/ilhan-juldan",
   instagramUrl = "https://instagram.com/ilhanjuldan"
 }: HeroProfilePhotoProps) {
   const { language } = useLanguage();
-  const [photoUrl, setPhotoUrl] = useState<string>(
-    initialPhotoUrl ||
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop"
-  );
+  
+  const [photoUrl, setPhotoUrl] = useState<string>(initialPhotoUrl);
+  
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [inputUrl, setInputUrl] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // ... (Sisa fungsi logika kamu di sini)
 
   // Smooth Parallax 3D Physics
   const containerRef = useRef<HTMLDivElement>(null);
@@ -131,11 +134,12 @@ export default function HeroProfilePhoto({
         />
 
         {/* 1. Large High-Quality Portrait Photo Container */}
-        <div className="relative w-full aspect-[4/4.2] rounded-[2.2rem] overflow-hidden border border-white/10 bg-neutral-950 shadow-inner group-hover:border-amber-400/30 transition-all">
+        <div className="relative w-full aspect-[4/4.2] rounded-[2.2rem] overflow-hidden bg-neutral-950/80 shadow-sm group-hover:border-amber-400/30 transition-all duration-700">
           <img
             src={photoUrl}
             alt="Ilhan Haffiyan Juldan"
-            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95 contrast-105"
+            loading="eager"
+            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-1000 ease-out filter grayscale contrast-105 brightness-95 group-hover:grayscale-0 group-hover:brightness-100 transition-all"
             referrerPolicy="no-referrer"
           />
 
@@ -155,15 +159,6 @@ export default function HeroProfilePhoto({
             </div>
           </div>
 
-          {/* Quick Photo Upload Trigger (Hover) */}
-          <button
-            onClick={() => setShowUploadModal(true)}
-            className="absolute bottom-3.5 right-3.5 p-2.5 bg-black/75 hover:bg-amber-300 hover:text-black backdrop-blur-md border border-white/20 text-white rounded-2xl transition-all duration-300 opacity-0 group-hover:opacity-100 z-30 shadow-xl flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider"
-            title="Change Profile Photo"
-          >
-            <Camera size={13} />
-            <span>Edit Photo</span>
-          </button>
         </div>
 
         {/* 2. Direct Primary Contact Hub */}

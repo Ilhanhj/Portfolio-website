@@ -21,7 +21,7 @@ const QUICK_PROMPTS = [
   { label: "Hire / Contact ✉️", text: "How can we collaborate or hire you for a project?" }
 ];
 
-const ILHAN_AVATAR = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop";
+const ILHAN_AVATAR = "/hero-profile.jpg";
 
 export default function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
   const { language } = useLanguage();

@@ -83,6 +83,24 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
   return (
     <section id="hero" className="relative w-full min-h-screen bg-transparent text-white flex flex-col justify-between px-6 pt-24 pb-10 md:px-14 md:pt-28 md:pb-12 select-none overflow-hidden z-10">
       
+      {/* Rich Glowing Ambient Gradient Background Layers */}
+      <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
+        {/* Top-Left Vibrant Amber & Rose Ambient Light */}
+        <div className="absolute -top-20 -left-20 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-amber-500/30 via-rose-500/20 to-transparent blur-[120px] opacity-85" />
+        
+        {/* Center-Right Indigo & Purple Glowing Sphere */}
+        <div 
+          className="absolute top-1/4 -right-20 w-[650px] h-[650px] rounded-full bg-gradient-to-bl from-indigo-500/30 via-purple-600/25 to-pink-500/15 blur-[130px] opacity-80 animate-pulse" 
+          style={{ animationDuration: "7s" }} 
+        />
+        
+        {/* Bottom-Center Emerald & Cyan Fluid Accent Glow */}
+        <div className="absolute -bottom-10 left-1/4 w-[500px] h-[500px] rounded-full bg-gradient-to-tr from-emerald-500/25 via-sky-500/20 to-transparent blur-[100px] opacity-75" />
+
+        {/* Diagonal Soft Conic Gradient Mesh Backdrop */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(251,191,36,0.12),transparent_60%),radial-gradient(ellipse_at_bottom_right,rgba(99,102,241,0.18),transparent_70%)]" />
+      </div>
+
       {/* Asymmetric Core Hero Grid */}
       <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-8 items-center my-auto pt-8">
         
