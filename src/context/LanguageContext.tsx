@@ -47,6 +47,13 @@ export interface Translations {
   metric3Label: string;
   toolkitTag: string;
   processTag: string;
+  commTag: string;
+  commTitle: string;
+  lang1Name: string;
+  lang1Level: string;
+  lang2Name: string;
+  lang2Level: string;
+  commSubtext: string;
   process1Title: string;
   process1Desc: string;
   process2Title: string;
@@ -146,12 +153,19 @@ const translations: Record<Language, Translations> = {
     metric3Label: "CLIENT SATISFACTION",
     toolkitTag: "TOOLKIT",
     processTag: "ENGINEERING FOCUS",
-    process1Title: "Frontend Excellence",
-    process1Desc: "Clean component architecture, responsive layouts, and fluid 60fps micro-interactions.",
-    process2Title: "Full-Stack Vision",
-    process2Desc: "Seamless API integration, structured data flows, and performance-first engineering.",
-    process3Title: "User Experience Craft",
-    process3Desc: "Focusing on human-centric micro-interactions, smooth user flows, and accessible visual ergonomics.",
+    commTag: "LANGUAGES & COMMUNICATION",
+    commTitle: "Languages & Communication",
+    lang1Name: "English",
+    lang1Level: "Fluent",
+    lang2Name: "Indonesian",
+    lang2Level: "Native",
+    commSubtext: "Fluent in code, native in human connection. Translating complex logic into clear communication",
+    process1Title: "UI/UX Precision",
+    process1Desc: "Building clean, responsive React & Next.js interfaces translated directly from design.",
+    process2Title: "High Performance",
+    process2Desc: "Optimized for fast page loads, lightweight bundles, and smooth 60fps interactions.",
+    process3Title: "Scalable Code",
+    process3Desc: "Clean, maintainable full-stack architecture built for long-term growth.",
 
     // Bento Projects
     worksTag: "// FEATURED WORKS",
@@ -244,12 +258,19 @@ const translations: Record<Language, Translations> = {
     metric3Label: "KEPUASAN KLIEN",
     toolkitTag: "ALAT & TEKNOLOGI",
     processTag: "FOKUS REKAYASA",
-    process1Title: "Keunggulan Frontend",
-    process1Desc: "Arsitektur komponen bersih, tata letak responsif, dan mikro-interaksi 60fps yang mulus.",
-    process2Title: "Visi Full-Stack",
-    process2Desc: "Integrasi API tanpa hambatan, alur data terstruktur, dan rekayasa berorientasi performa.",
-    process3Title: "Kualitas Pengalaman Pengguna",
-    process3Desc: "Fokus pada mikro-interaksi yang ramah pengguna, alur navigasi yang lancar, dan estetika visual yang nyaman.",
+    commTag: "BAHASA & KOMUNIKASI",
+    commTitle: "Bahasa & Komunikasi",
+    lang1Name: "Bahasa Inggris",
+    lang1Level: "Fasih (Fluent)",
+    lang2Name: "Bahasa Indonesia",
+    lang2Level: "Penutur Asli (Native)",
+    commSubtext: "Fasih dalam kode, alami dalam hubungan manusia. Menerjemahkan logika kompleks menjadi komunikasi yang jelas",
+    process1Title: "Presisi UI/UX",
+    process1Desc: "Membangun antarmuka React & Next.js yang bersih, responsif, dan presisi.",
+    process2Title: "Performa Tinggi",
+    process2Desc: "Dioptimalkan untuk kecepatan muat tinggi dan interaksi 60fps yang mulus.",
+    process3Title: "Kode Terstruktur",
+    process3Desc: "Arsitektur full-stack yang bersih, rapi, dan mudah dikembangkan.",
 
     // Bento Projects
     worksTag: "// KARYA UNGGULAN",

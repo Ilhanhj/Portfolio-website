@@ -40,8 +40,8 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <div id="portfolio-v3" className="w-full bg-[#050509] text-white relative font-sans antialiased selection:bg-white selection:text-black min-h-screen flex flex-col">
-        {/* 0. Ambient Visuals (Gaussian Blur & Glassmorphism Orbs) */}
+      <div id="portfolio-v3" className="w-full bg-black text-white relative font-sans antialiased selection:bg-white selection:text-black min-h-screen flex flex-col">
+        {/* 0. Ambient Visuals (Subtle Studio Glow on Right) */}
         <AmbientBackground />
 
         {/* 1. Custom Difference Blend Coordinate Cursor */}
@@ -54,8 +54,8 @@ export default function App() {
           onNavigateHome={handleNavigateToHome}
         />
 
-        {/* 2. Primary Page Content Modules wrapper (elevated for curtain reveal effect) */}
-        <div className="flex-1 w-full flex flex-col relative z-10 bg-[#08080a] shadow-[0_30px_70px_rgba(0,0,0,0.95)]">
+        {/* 2. Primary Page Content Modules wrapper */}
+        <div className="flex-1 w-full flex flex-col relative z-10 bg-transparent">
           <AnimatePresence mode="wait">
             {currentView === "home" ? (
               <motion.div

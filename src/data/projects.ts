@@ -7,18 +7,6 @@ import { Project } from '../types.ts';
 
 export const projects: Project[] = [
   {
-    id: "mignons-streetwear",
-    title: "Mignons Streetwear",
-    category: "E-Commerce",
-    year: "2026",
-    description: "A premium streetwear e-commerce experience inspired by high-end minimal aesthetics. Built for seamless browsing, offering a luxurious and modern digital storefront.",
-    tech: ["React", "Tailwind CSS", "Redux"],
-    visualType: "grid",
-    accentColor: "from-amber-900 via-neutral-900 to-black",
-    imageUrl: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1200&auto=format&fit=crop",
-    link: "https://github.com/ilhanhj"
-  },
-  {
     id: "nowhere-mental-health",
     title: "NOWHERE",
     category: "Mental Health Platform",
@@ -27,9 +15,10 @@ export const projects: Project[] = [
     tech: ["Next.js", "MongoDB", "Tailwind CSS"],
     visualType: "waves",
     accentColor: "from-emerald-950 via-teal-900 to-black",
-    imageUrl: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?q=80&w=1200&auto=format&fit=crop",
+    imageUrl: "/projects/project-1.png",
     link: "https://mental-health-platform-pi.vercel.app/"
   },
+
   {
     id: "rise-social-platform",
     title: "Rise Social Platform",
@@ -39,8 +28,8 @@ export const projects: Project[] = [
     tech: ["Next.js", "Tailwind CSS", "TypeScript"],
     visualType: "sphere",
     accentColor: "from-sky-950 via-indigo-950 to-black",
-    imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop",
-    link: "https://github.com/ilhanhj"
+    imageUrl: "/projects/project-2.png",
+    link: "https://risesocial.org/"
   },
   {
     id: "homine-smart-home",
@@ -51,7 +40,31 @@ export const projects: Project[] = [
     tech: ["Flutter", "UI/UX", "Dart"],
     visualType: "noise",
     accentColor: "from-rose-950 via-purple-950 to-black",
-    imageUrl: "https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=1200&auto=format&fit=crop",
-    link: "https://github.com/ilhanhj"
+    imageUrl: "/projects/project-5.png",
+    link: "https://github.com/Ilhanhj/smart-home-homine"
+  },
+  {
+    id: "mignons-streetwear",
+    title: "Mignons Streetwear",
+    category: "E-Commerce",
+    year: "2026",
+    description: "A premium streetwear e-commerce experience inspired by high-end minimal aesthetics. Built for seamless browsing, offering a luxurious and modern digital storefront.",
+    tech: ["React", "Tailwind CSS", "Redux"],
+    visualType: "grid",
+    accentColor: "from-amber-900 via-neutral-900 to-black",
+    imageUrl: "/projects/project-4.png",
+    link: "https://mignons-streetwear.vercel.app/"
+  },
+  {
+    id: "cheesecool-university",
+    title: "Cheesecool University",
+    category: "University Website",
+    year: "2024",
+    description: "An innovative, student-centered platform empowering students and educators. We build inspiring environments that drive academic excellence, personal growth, and professional development.",
+    tech: ["Laravel", "Figma"],
+    visualType: "noise",
+    accentColor: "from-rose-950 via-purple-950 to-black",
+    imageUrl: "/projects/project-3.png",
+    link: "https://github.com/Ilhanhj/cheesecool-project"
   }
 ];
