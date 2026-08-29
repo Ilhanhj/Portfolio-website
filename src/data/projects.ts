@@ -7,6 +7,20 @@ import { Project } from '../types.ts';
 
 export const projects: Project[] = [
   {
+    id: "luyi-english-course",
+    title: "Luyi English Course",
+    category: "Educational Web Platform",
+    year: "2025",
+    description: "A production-ready educational web platform built for a local English course. Features include WhatsApp direct messaging integration for lead generation, custom domain configuration, and Vercel Analytics for performance monitoring.",
+    tech: ["Next.js", "Tailwind CSS", "Vercel"],
+    visualType: "sphere",
+    accentColor: "from-emerald-950 via-teal-950 to-black",
+    imageUrl: "/projects/project-0.png",
+    link: "https://luyienglishcourse.com",
+    badge: "Client Project",
+    isLive: true
+  },
+  {
     id: "nowhere-mental-health",
     title: "NOWHERE",
     category: "Mental Health Platform",

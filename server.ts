@@ -65,7 +65,7 @@ Knowledge Base:
 - Hobby: Running around town
 - Roles: Web Developer & Next.js Specialist
 - Stack: Next.js, React, TypeScript, Flutter, Tailwind CSS, WordPress, Express / Node.js
-- Featured Works: Omni Studio (Agency Web), Kallos (E-Commerce), Synergy (Workspace Mobile App), Aura Sound (Wellness App)
+- Featured Works: Luyi English Course (Client Project, Educational Web Platform), NOWHERE (Mental Health Platform), Rise Social Platform (AI Career Hub), Homine Smart Home (IoT App), Mignons Streetwear (E-Commerce), Cheesecool University
 - Contact & Socials: Email (ilhanzuldan11@gmail.com), Instagram (@hanzuldan), LinkedIn (https://www.linkedin.com/in/ilhan-haffiyan-juldan-a34257312/)
 `;
 
@@ -74,8 +74,8 @@ Knowledge Base:
     const lower = message.toLowerCase();
     if (lower.includes("hobby") || lower.includes("personal") || lower.includes("hobi") || lower.includes("coffee") || lower.includes("run") || lower.includes("book")) {
       return "Based in Bandung, Indonesia, when I'm not building Next.js apps, I love running around town! 🏃‍♂️ My motto: 'If you can dream it, I can make it.'";
-    } else if (lower.includes("project") || lower.includes("work") || lower.includes("portfolio") || lower.includes("build") || lower.includes("omni") || lower.includes("kallos")) {
-      return "I've built featured products like Omni Studio, Kallos E-Commerce, Synergy Workspace App, and Aura Sound 🚀 Check out the Works section for detailed specs!";
+    } else if (lower.includes("project") || lower.includes("work") || lower.includes("portfolio") || lower.includes("build") || lower.includes("luyi") || lower.includes("nowhere")) {
+      return "I've built featured products like Luyi English Course (Client Project), NOWHERE Mental Health, Rise Social Platform, and Mignons Streetwear 🚀 Check out the Works section for live links and specs!";
     } else if (lower.includes("stack") || lower.includes("tech") || lower.includes("react") || lower.includes("next") || lower.includes("flutter")) {
       return "My primary stack centers around Next.js, React, TypeScript, Flutter, and Tailwind CSS for crafting high-performance interactive UIs 💡";
     } else if (lower.includes("contact") || lower.includes("email") || lower.includes("hire") || lower.includes("collab") || lower.includes("reach") || lower.includes("social")) {

@@ -17,6 +17,8 @@ export interface Project extends ProjectId {
   accentColor: string;
   imageUrl?: string;
   link?: string;
+  badge?: string; // e.g. "Client Project" or "Live"
+  isLive?: boolean;
 }
 
 export interface Skill {

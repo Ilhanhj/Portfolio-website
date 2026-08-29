@@ -81,9 +81,17 @@ function GridArchiveCard({
 
         {/* Top Minimal Badges */}
         <div className="absolute top-3.5 inset-x-3.5 flex justify-between items-center z-10 pointer-events-none">
-          <span className="px-3 py-0.5 bg-black/70 backdrop-blur-md rounded-full border border-white/20 text-[9px] font-mono text-neutral-200 uppercase font-semibold tracking-wider">
-            {project.category}
-          </span>
+          <div className="flex items-center gap-1.5">
+            <span className="px-3 py-0.5 bg-black/70 backdrop-blur-md rounded-full border border-white/20 text-[9px] font-mono text-neutral-200 uppercase font-semibold tracking-wider">
+              {project.category}
+            </span>
+            {project.badge && (
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-black/80 backdrop-blur-md rounded-full border border-emerald-400/40 text-[9px] font-mono text-emerald-300 font-semibold tracking-wider shadow-md">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+                {project.badge}
+              </span>
+            )}
+          </div>
           <span className="px-3 py-0.5 bg-black/70 backdrop-blur-md rounded-full border border-amber-400/30 text-[9px] font-mono text-amber-300 font-bold tracking-wider">
             {project.year}
           </span>

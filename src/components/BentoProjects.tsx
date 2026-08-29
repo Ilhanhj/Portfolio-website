@@ -107,6 +107,12 @@ function FluidProjectShowcase({
           <span className="px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-mono font-semibold text-amber-300 uppercase tracking-widest shadow-lg">
             0{index + 1} // {project.category}
           </span>
+          {project.badge && (
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-emerald-400/30 text-[10px] sm:text-xs font-mono font-semibold text-emerald-300 shadow-lg">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+              {project.badge}
+            </span>
+          )}
         </motion.div>
 
         {/* Year Badge */}
@@ -157,14 +163,26 @@ function FluidProjectShowcase({
           ))}
         </motion.div>
 
-        {/* Title */}
-        <motion.h3
-          variants={textFadeUpVariants}
-          onClick={onExplore}
-          className="text-2xl sm:text-3xl md:text-4xl font-display font-bold tracking-tight text-white group-hover:text-amber-300 transition-colors duration-300 cursor-pointer"
-        >
-          {project.title}
-        </motion.h3>
+        {/* Title & Badge */}
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <motion.h3
+            variants={textFadeUpVariants}
+            onClick={onExplore}
+            className="text-2xl sm:text-3xl md:text-4xl font-display font-bold tracking-tight text-white group-hover:text-amber-300 transition-colors duration-300 cursor-pointer"
+          >
+            {project.title}
+          </motion.h3>
+
+          {project.badge && (
+            <motion.span
+              variants={textFadeUpVariants}
+              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono font-semibold tracking-wider shadow-[0_0_15px_rgba(16,185,129,0.25)] backdrop-blur-md"
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+              <span>{project.badge}</span>
+            </motion.span>
+          )}
+        </div>
 
         {/* Description */}
         <motion.p variants={textFadeUpVariants} className="text-sm sm:text-base font-light text-neutral-300 leading-relaxed max-w-2xl">
